@@ -1,1 +1,292 @@
+<!DOCTYPE html>
+<html lang="si" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student With SM</title>
+<style>
+:root{--bg:#070b16;--card:#0e1529;--card2:#151f3b;--tx:#eef2ff;--mu:#94a3c8;--ac:#7c3aed;--ac2:#3b82f6;--ok:#22c55e;--wa:#f59e0b;--bd:#ef4444;--ln:rgba(148,163,200,.18)}
+[data-theme="light"]{--bg:#f2f5fc;--card:#fff;--card2:#eef2fa;--tx:#0f172a;--mu:#52607a;--ac:#6d28d9;--ac2:#2563eb;--ok:#16a34a;--wa:#d97706;--bd:#dc2626;--ln:rgba(15,23,42,.14)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:28px}
+.wrap{max-width:980px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{justify-content:space-between}
+.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#06b6d4,#2563eb);display:grid;place-items:center;font-size:26px;font-weight:900;color:#fff;flex:0 0 auto}
+.title{font-size:20px;font-weight:900;line-height:1.15}.sub{font-size:12px;color:#38bdf8;font-weight:700;margin-top:3px}
+.chip{background:var(--card2);border:1px solid var(--ln);color:var(--tx);padding:8px 13px;border-radius:12px;font-size:13px;font-weight:800;cursor:pointer;width:auto;margin:0}
+.chip.on{background:var(--ac);color:#fff;border-color:transparent}
+.chip.rest{background:rgba(245,158,11,.18);border-color:rgba(245,158,11,.45);color:#fbbf24}
+.cd-box{background:var(--card2);border:1px solid var(--ln);border-radius:14px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cd-nums{display:flex;gap:8px}.cd-cell{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:6px 10px;min-width:52px;text-align:center}
+.cd-v{font-size:18px;font-weight:900;color:#22c55e}.cd-l{font-size:10px;color:var(--mu);font-weight:700}
+.lv-pill{background:var(--ac);color:#fff;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:900}
+.bar{height:10px;background:var(--card2);border-radius:999px;overflow:hidden;border:1px solid var(--ln);margin-top:8px}.bar>div{height:100%;background:linear-gradient(90deg,#7c3aed,#22c55e)}
+.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:4px;margin-bottom:12px}
+.tab-btn{background:var(--card);border:1px solid var(--ln);color:var(--tx);padding:10px 14px;border-radius:13px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;width:auto;margin:0}
+.tab-btn.on{background:var(--ac);color:#fff;border-color:transparent}
+.grid2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.sub-card{background:var(--card2);border:1px solid var(--ln);border-left:5px solid var(--ac);border-radius:16px;padding:14px}
+.sub-pct{font-size:28px;font-weight:900;margin:6px 0 2px}.mu{color:var(--mu);font-size:12px}
+.timer-big{font-size:48px;font-weight:900;letter-spacing:2px;text-align:center;font-variant-numeric:tabular-nums;padding:10px 0;color:#38bdf8}
+label{display:block;font-size:12px;color:var(--mu);margin:8px 0 4px;font-weight:700}
+input,select,button{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--card2);color:var(--tx);font-size:14px}
+button{background:var(--ac);border:none;color:#fff;font-weight:800;cursor:pointer;margin-top:8px}
+button.sec{background:var(--card2);color:var(--tx);border:1px solid var(--ln)}button.ok{background:var(--ok);color:#06210f}button.wa{background:var(--wa);color:#1f1300}button.bad{background:var(--bd)}button.sm{width:auto;padding:6px 10px;font-size:12px;margin-top:0}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.pill{padding:7px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--ln);font-size:12px;font-weight:800;cursor:pointer}.pill.on{background:var(--ac);color:#fff;border-color:transparent}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(106px,1fr));gap:8px;margin-top:8px}.pbox{background:var(--card2);border:1px solid var(--ln);border-radius:12px;padding:8px;font-size:12px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--ln);border-radius:12px;padding:10px;margin-top:8px}
+.chk{width:18px;height:18px;accent-color:var(--ok)}
+canvas{width:100%;height:190px;background:var(--card2);border-radius:14px;border:1px solid var(--ln);display:block}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}.gift{background:var(--card2);border:1px solid var(--ln);border-radius:14px;padding:10px}.gift.on{border-color:var(--wa)}
+.page{display:none}.page.on{display:block}
+.toast{position:fixed;top:14px;left:12px;right:12px;max-width:520px;margin:0 auto;background:var(--card);border:2px solid var(--ok);padding:10px 14px;border-radius:14px;font-weight:800;display:none;z-index:99}
+.rest-banner{display:none;background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.5);color:#fbbf24;padding:10px 12px;border-radius:12px;font-weight:800;margin-bottom:12px;text-align:center}
+</style>
+</head>
+<body>
+<div id="toast" class="toast"></div>
+<div class="wrap">
+  <div id="restBanner" class="rest-banner">☕ Rest Mode ON — Relax & recharge!</div>
 
+  <div class="card">
+    <div class="row between" style="margin-bottom:10px">
+      <div class="row">
+        <div class="logo">⚡</div>
+        <div>
+          <div class="title">Student With SM</div>
+          <div class="sub" id="liveClock">-</div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="chip on" id="lEn" onclick="setLang('en')">EN</button>
+        <button class="chip" id="lSi" onclick="setLang('si')">සිං</button>
+        <button class="chip" id="lTa" onclick="setLang('ta')">தமிழ்</button>
+        <button class="chip" onclick="toggleTheme()">🌙</button>
+        <button class="chip rest" id="restBtn" onclick="toggleRest()">☕ Rest</button>
+      </div>
+    </div>
+
+    <div class="cd-box" style="margin-bottom:10px">
+      <div><div class="mu" style="font-weight:800;letter-spacing:.5px">TARGET EXAM</div><div style="font-weight:900">2027-08-02</div></div>
+      <div class="cd-nums">
+        <div class="cd-cell"><div class="cd-v" id="cdD">0</div><div class="cd-l">D</div></div>
+        <div class="cd-cell"><div class="cd-v" id="cdH">0</div><div class="cd-l">H</div></div>
+        <div class="cd-cell"><div class="cd-v" id="cdM">0</div><div class="cd-l">M</div></div>
+        <div class="cd-cell"><div class="cd-v" id="cdS">0</div><div class="cd-l">S</div></div>
+      </div>
+    </div>
+
+    <div class="cd-box">
+      <div class="row"><span class="lv-pill" id="lvBadge">LVL 1/300</span><strong id="rankLbl">Novice</strong></div>
+      <div class="mu" id="xpLbl">0 / 120 XP (0 total)</div>
+      <div style="width:100%"><div class="bar"><div id="xpBar" style="width:0%"></div></div></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn on" onclick="go('dash',this)">🏠 Dashboard / Tasks</button>
+    <button class="tab-btn" onclick="go('timer',this)">⏱️ Big Timer</button>
+    <button class="tab-btn" onclick="go('papers',this)">📄 Past Papers</button>
+    <button class="tab-btn" onclick="go('mods',this)">📝 Modules</button>
+    <button class="tab-btn" onclick="go('gifts',this)">🎁 Gifts</button>
+    <button class="tab-btn" onclick="go('set',this)">⚙️ Settings</button>
+  </div>
+
+  <section id="p-dash" class="page on">
+    <div class="grid2" id="subCards" style="margin-bottom:12px"></div>
+
+    <div class="card">
+      <div class="row between"><strong id="lblAddTask">Add Today / Tomorrow Task (+15 XP)</strong><span class="mu" id="statSummary">0h • 0/42 Prac</span></div>
+      <div class="grid2">
+        <div><label>Date</label><input id="tDate" type="date"></div>
+        <div><label>Subject</label><select id="tSub"></select></div>
+        <div><label>Task</label><input id="tTitle" placeholder="What do you need to finish?"></div>
+      </div>
+      <button onclick="addTask()">Add Task</button>
+      <div id="tList"></div>
+    </div>
+
+    <div class="card">
+      <div class="mu" style="margin-bottom:6px">Daily Study Hours Chart</div>
+      <canvas id="cStudy" width="800" height="190"></canvas>
+      <div id="lList"></div>
+    </div>
+  </section>
+
+  <section id="p-timer" class="page">
+    <div class="card">
+      <div class="row between"><strong>Big Study Timer</strong><span class="lv-pill" id="t15Status">15h+ Bonus Ready</span></div>
+      <div class="timer-big" id="tDisplay">00:00:00</div>
+      <div class="row">
+        <button class="ok" style="flex:1" onclick="startTimer()">Start</button>
+        <button class="wa" style="flex:1" onclick="pauseTimer()">Pause</button>
+        <button class="sec" style="flex:1" onclick="resetTimer()">Reset</button>
+      </div>
+      <div class="grid2" style="margin-top:10px">
+        <div><label>Subject</label><select id="tmSub"></select></div>
+        <div><label>Note</label><input id="tmNote" placeholder="Past paper / revision"></div>
+      </div>
+      <button onclick="saveTimerLog()">Save Timer to Daily Log (+XP)</button>
+    </div>
+
+    <div class="card">
+      <strong>Manual Study Log</strong>
+      <div class="grid2">
+        <div><label>Date</label><input id="lDate" type="date"></div>
+        <div><label>Hours</label><input id="lHrs" type="number" step="0.5" min="0" max="24" placeholder="15"></div>
+        <div><label>Subject</label><select id="lSub"></select></div>
+      </div>
+      <label>Work Done</label><input id="lNote" placeholder="Notes">
+      <button onclick="addLog()">Save Log</button>
+    </div>
+  </section>
+
+  <section id="p-papers" class="page">
+    <div class="card">
+      <strong>Past Papers (2000 - 2026)</strong>
+      <div class="pills" id="subPills" style="margin-top:8px"></div>
+      <canvas id="cPast" width="800" height="190"></canvas>
+      <div class="pgrid" id="pastGrid"></div>
+    </div>
+    <div class="card">
+      <strong>Physics Practicals (42)</strong>
+      <div class="bar"><div id="pBar" style="width:0%"></div></div>
+      <div class="pgrid" id="pracGrid"></div>
+    </div>
+  </section>
+
+  <section id="p-mods" class="page">
+    <div class="card">
+      <strong>Module Papers</strong>
+      <div class="grid2">
+        <div><label>Subject</label><select id="mSub"></select></div>
+        <div><label>Paper No.</label><input id="mNo" placeholder="MOD-01"></div>
+        <div><label>Marks (0-100)</label><input id="mMark" type="number" min="0" max="100" placeholder="75"></div>
+      </div>
+      <button onclick="addMod()">Add Module</button>
+      <canvas id="cMod" width="800" height="190" style="margin-top:10px"></canvas>
+      <div id="mList"></div>
+    </div>
+  </section>
+
+  <section id="p-gifts" class="page">
+    <div class="card"><strong>Mystery Gifts & Milestones</strong><div class="ggrid" id="gGrid" style="margin-top:10px"></div></div>
+  </section>
+
+  <section id="p-set" class="page">
+    <div class="card">
+      <strong>Settings</strong>
+      <label>Custom Date</label><input id="sDate" type="date" onchange="S.customDate=this.value;save()">
+      <div class="row" style="margin-top:12px">
+        <button class="sec" onclick="expData()">Export JSON</button>
+        <button class="sec" onclick="document.getElementById('impFile').click()">Import JSON</button>
+        <input id="impFile" type="file" accept=".json" style="display:none" onchange="impData(event)">
+      </div>
+      <button class="bad" style="margin-top:16px" onclick="resetData()">Reset All Data</button>
+    </div>
+  </section>
+</div>
+
+<script>
+const SUBS=[
+  {n:"Pure Maths",c:"#8b5cf6"},{n:"Applied Maths",c:"#f59e0b"},
+  {n:"Physics",c:"#06b6d4"},{n:"Chemistry",c:"#10b981"}
+];
+const YEARS=Array.from({length:27},(_,i)=>2000+i);
+const TIERS=[{p:35,n:"Bronze Spark",w:"⭐"},{p:40,n:"Iron Focus",w:"⭐⭐"},{p:50,n:"Silver Mind",w:"⭐⭐⭐"},{p:60,n:"Gold Surge",w:"⭐⭐⭐⭐"},{p:70,n:"Emerald Core",w:"⭐⭐⭐⭐⭐"},{p:75,n:"Sapphire Edge",w:"💎"},{p:80,n:"Ruby Blaze",w:"💎💎"},{p:85,n:"Royal Crown",w:"👑"},{p:90,n:"Mythic Nova",w:"🔥👑"},{p:95,n:"A/L Legend",w:"⚡👑🌟"}];
+const KEY="sm_al2027_v3";
+let curSub=SUBS[0].n, tSec=0, tInt=null, restOn=false;
+
+function defState(){
+  const past={};SUBS.forEach(s=>{past[s.n]={};YEARS.forEach(y=>past[s.n][y]={done:false,marks:""});});
+  return{lang:"si",theme:"dark",customDate:"",past,prac:Array.from({length:42},(_,i)=>({id:i+1,done:false})),mods:[],logs:[],tasks:[],d15:[],ms:[]};
+}
+let S=(()=>{try{return{...defState(),...JSON.parse(localStorage.getItem(KEY)||"{}")};}catch{return defState();}})();
+const toast=m=>{const e=document.getElementById("toast");e.textContent=m;e.style.display="block";clearTimeout(window._t);window._t=setTimeout(()=>e.style.display="none",2400);};
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));render();};
+function go(id,b){document.querySelectorAll(".page").forEach(x=>x.classList.remove("on"));document.getElementById("p-"+id).classList.add("on");document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("on"));if(b)b.classList.add("on");charts();}
+function setLang(l){S.lang=l;save();}
+function toggleTheme(){S.theme=S.theme==="dark"?"light":"dark";save();}
+function toggleRest(){restOn=!restOn;document.getElementById("restBanner").style.display=restOn?"block":"none";if(restOn)pauseTimer();}
+
+function fmtSec(s){const h=String(Math.floor(s/3600)).padStart(2,"0"),m=String(Math.floor(s%3600/60)).padStart(2,"0"),sc=String(s%60).padStart(2,"0");return`${h}:${m}:${sc}`;}
+function startTimer(){if(tInt)return;restOn=false;document.getElementById("restBanner").style.display="none";tInt=setInterval(()=>{tSec++;tDisplay.textContent=fmtSec(tSec);},1000);}
+function pauseTimer(){clearInterval(tInt);tInt=null;}
+function resetTimer(){pauseTimer();tSec=0;tDisplay.textContent="00:00:00";}
+function saveTimerLog(){
+  const hrs=Number((tSec/3600).toFixed(2));
+  if(hrs<=0){toast("Timer is 0");return;}
+  S.logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),hrs,sub:tmSub.value,note:tmNote.value.trim()||"Timer Session"});
+  tmNote.value="";resetTimer();save();toast("Timer saved to Log!");
+}
+
+function calc(){
+  let xp=0,bonus=0,gifts=[];
+  SUBS.forEach(s=>{
+    let ms=[];
+    YEARS.forEach(y=>{const it=S.past[s.n][y];if(it.done)xp+=25;if(it.marks!==""){const n=Number(it.marks);xp+=Math.round(n*.5);ms.push(n);}});
+    S.mods.filter(m=>m.sub===s.n).forEach(m=>{xp+=20+Math.round(Number(m.marks||0)*.5);ms.push(Number(m.marks||0));});
+    const mx=ms.length?Math.max(...ms):0;
+    TIERS.forEach(t=>{if(mx>=t.p){const k=s.n+"-"+t.p;gifts.push({k,t:s.n+" "+t.p+"% "+t.n});if(!S.ms.includes(k)){S.ms.push(k);bonus++;toast("🎁 Gift: "+s.n+" "+t.p+"%");}}});
+  });
+  S.prac.forEach(p=>{if(p.done)xp+=20;});S.tasks.forEach(t=>{if(t.done)xp+=15;});
+  S.logs.forEach(l=>{const h=Number(l.hrs||0);xp+=Math.round(h*12);if(h>=15&&l.date){gifts.push({k:"15-"+l.date,t:"15h+ "+l.date});if(!S.d15.includes(l.date)){S.d15.push(l.date);bonus++;toast("⚡ 15h+ Level Up!");}}});
+  return{xp,lv:Math.min(300,Math.floor(xp/120)+1+bonus),rem:xp%120,gifts};
+}
+function addMod(){const sub=mSub.value,no=mNo.value.trim()||("MOD-"+(S.mods.length+1)),marks=Math.max(0,Math.min(100,Number(mMark.value||0)));S.mods.push({id:Date.now(),sub,no,marks});mNo.value=mMark.value="";save();toast("Saved!");}
+function addLog(){const date=lDate.value||new Date().toISOString().slice(0,10),hrs=Number(lHrs.value||0),sub=lSub.value,note=lNote.value.trim();S.logs.unshift({id:Date.now(),date,hrs,sub,note});lHrs.value=lNote.value="";save();toast("Saved!");}
+function addTask(){const date=tDate.value||new Date().toISOString().slice(0,10),sub=tSub.value,title=tTitle.value.trim();if(!title)return;S.tasks.unshift({id:Date.now(),date,sub,title,done:false});tTitle.value="";save();toast("Saved!");}
+function expData(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));a.download="student-with-sm.json";a.click();}
+function impData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S={...defState(),...JSON.parse(r.result)};save();toast("Imported!");}catch{alert("Invalid JSON");}};r.readAsText(f);}
+function resetData(){if(!confirm("Reset all data?"))return;localStorage.removeItem(KEY);S=defState();save();}
+
+function line(id,vals,col){const c=document.getElementById(id);if(!c)return;const ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle="rgba(148,163,200,.22)";for(let i=0;i<=4;i++){const y=16+i*(h-36)/4;ctx.beginPath();ctx.moveTo(32,y);ctx.lineTo(w-12,y);ctx.stroke();}if(!vals.length){ctx.fillStyle="#94a3c8";ctx.font="14px sans-serif";ctx.fillText("No data",40,h/2);return;}const mx=Math.max(100,...vals);ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();vals.forEach((v,i)=>{const x=32+i*(w-48)/Math.max(1,vals.length-1),y=h-20-(v/mx)*(h-38);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();}
+function charts(){line("cPast",YEARS.filter(y=>S.past[curSub][y].marks!=="").map(y=>Number(S.past[curSub][y].marks)),"#8b5cf6");line("cMod",S.mods.filter(m=>m.sub===curSub).map(m=>Number(m.marks)),"#10b981");line("cStudy",[...S.logs].reverse().slice(-14).map(l=>Number(l.hrs)),"#f59e0b");}
+
+function tickClock(){
+  const now=new Date();
+  liveClock.textContent=(S.customDate||now.toISOString().slice(0,10))+" | "+now.toLocaleTimeString();
+  const tgt=new Date("2027-08-02T00:00:00"),diff=Math.max(0,tgt-now);
+  cdD.textContent=Math.floor(diff/864e5);
+  cdH.textContent=Math.floor(diff%864e5/36e5);
+  cdM.textContent=Math.floor(diff%36e5/6e4);
+  cdS.textContent=Math.floor(diff%6e4/1e3);
+}
+
+function render(){
+  document.documentElement.setAttribute("data-theme",S.theme);
+  sDate.value=S.customDate||"";
+  lEn.classList.toggle("on",S.lang==="en");lSi.classList.toggle("on",S.lang==="si");lTa.classList.toggle("on",S.lang==="ta");
+
+  const{xp,lv,rem,gifts}=calc();
+  lvBadge.textContent=`LVL ${lv}/300`;
+  rankLbl.textContent=lv<20?"Novice":lv<80?"Scholar":lv<180?"Master":"Grandmaster";
+  xpLbl.textContent=`${rem} / 120 XP (${xp} total)`;
+  xpBar.style.width=Math.round(rem/120*100)+"%";
+
+  const hrs=S.logs.reduce((a,b)=>a+Number(b.hrs||0),0);
+  const pd=S.prac.filter(p=>p.done).length;
+  statSummary.textContent=`${hrs.toFixed(1)}h • ${pd}/42 Prac • ${gifts.length} Gifts`;
+
+  subCards.innerHTML=SUBS.map(s=>{
+    const done=YEARS.filter(y=>S.past[s.n][y].done).length;
+    const ms=YEARS.map(y=>S.past[s.n][y].marks).filter(v=>v!=="").map(Number);
+    const avg=ms.length?(ms.reduce((a,b)=>a+b,0)/ms.length).toFixed(0)+"%":"--%";
+    return`<div class="sub-card" style="border-left-color:${s.c}"><div style="color:${s.c};font-weight:900">${s.n}</div><div class="sub-pct">${avg}</div><div class="mu">${done}/27 Past Papers</div></div>`;
+  }).join("");
+
+  [mSub,lSub,tmSub,tSub].forEach(sel=>{const v=sel.value||SUBS[0].n;sel.innerHTML=SUBS.map(s=>`<option>${s.n}</option>`).join("");sel.value=v;});
+  subPills.innerHTML=SUBS.map(s=>`<div class="pill ${s.n===curSub?"on":""}" onclick="curSub='${s.n}';render()">${s.n}</div>`).join("");
+  pastGrid.innerHTML=YEARS.map(y=>{const it=S.past[curSub][y];return`<div class="pbox"><div class="row between"><strong>${y}</strong><input type="checkbox" class="chk" ${it.done?"checked":""} onchange="S.past['${curSub}'][${y}].done=this.checked;save()"></div><input type="number" min="0" max="100" placeholder="Marks" value="${it.marks}" style="margin-top:6px;padding:5px;font-size:12px" onchange="S.past['${curSub}'][${y}].marks=this.value;save()"></div>`;}).join("");
+  pracGrid.innerHTML=S.prac.map((p,i)=>`<div class="pbox row between"><span>P-${p.id}</span><input type="checkbox" class="chk" ${p.done?"checked":""} onchange="S.prac[${i}].done=this.checked;save()"></div>`).join("");
+  pBar.style.width=Math.round(pd/42*100)+"%";
+  mList.innerHTML=S.mods.map(m=>`<div class="item"><div><strong>${m.sub}</strong> - ${m.no}</div><div class="row"><span class="lv-pill">${m.marks}%</span><button class="sm bad" onclick="S.mods=S.mods.filter(x=>x.id!==${m.id});save()">X</button></div></div>`).join("");
+  lList.innerHTML=S.logs.map(l=>`<div class="item"><div><strong>${l.date}</strong> • ${l.sub} • <strong>${l.hrs}h</strong><div class="mu">${l.note||""}</div></div><button class="sm bad" onclick="S.logs=S.logs.filter(x=>x.id!==${l.id});save()">X</button></div>`).join("");
+  tList.innerHTML=S.tasks.map(k=>`<div class="item"><div class="row"><input type="checkbox" class="chk" ${k.done?"checked":""} onchange="k.done=this.checked;save()"><div><strong>${k.date}</strong> • ${k.sub} - ${k.title}</div></div><button class="sm bad" onclick="S.tasks=S.tasks.filter(x=>x.id!==${k.id});save()">X</button></div>`).join("");
+  gGrid.innerHTML=TIERS.map(r=>{const on=gifts.some(g=>g.t.includes(r.p+"%"));return`<div class="gift ${on?"on":""}"><strong>${r.w} ${r.n}</strong><div class="mu">${r.p}%</div><span class="lv-pill" style="display:inline-block;margin-top:6px">${on?"UNLOCKED":"LOCKED"}</span></div>`;}).join("")+S.d15.map(d=>`<div class="gift on"><strong>⚡ 15h+ Gift</strong><div class="mu">${d}</div><span class="lv-pill" style="display:inline-block;margin-top:6px">UNLOCKED</span></div>`).join("");
+  tickClock();charts();
+}
+const td=new Date().toISOString().slice(0,10);lDate.value=tDate.value=td;render();setInterval(tickClock,1000);
+</script>
+</body>
+</html>
