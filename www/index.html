@@ -7,7 +7,7 @@
 <style>
 :root{--bg:#070b16;--card:#0e1529;--card2:#151f3b;--tx:#eef2ff;--mu:#94a3c8;--ac:#7c3aed;--ac2:#3b82f6;--ok:#22c55e;--wa:#f59e0b;--bd:#ef4444;--ln:rgba(148,163,200,.18)}
 [data-theme="light"]{--bg:#f2f5fc;--card:#fff;--card2:#eef2fa;--tx:#0f172a;--mu:#52607a;--ac:#6d28d9;--ac2:#2563eb;--ok:#16a34a;--wa:#d97706;--bd:#dc2626;--ln:rgba(15,23,42,.14)}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Sinhala","Noto Sans Tamil",sans-serif;background:var(--bg);color:var(--tx);padding-bottom:84px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Sinhala","Noto Sans Tamil",sans-serif;background:var(--bg);color:var(--tx);padding-bottom:108px}
 .wrap{max-width:980px;margin:0 auto;padding:12px}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{justify-content:space-between}
@@ -38,10 +38,11 @@ canvas{width:100%;height:190px;background:var(--card2);border-radius:14px;border
 .page{display:none}.page.on{display:block}
 .toast{position:fixed;top:14px;left:12px;right:12px;max-width:520px;margin:0 auto;background:var(--card);border:2px solid var(--ok);padding:10px 14px;border-radius:14px;font-weight:800;display:none;z-index:99}
 .rest-banner{display:none;background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.5);color:#fbbf24;padding:10px 12px;border-radius:12px;font-weight:800;margin-bottom:12px;text-align:center}
-.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--card);border-top:1px solid var(--ln);box-shadow:0 -8px 24px rgba(0,0,0,.35);padding:6px 8px}
-.bottom-nav-inner{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
-.nav-btn{margin:0;padding:8px 4px;border-radius:12px;background:transparent;color:var(--mu);font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nav-btn.on{background:var(--ac);color:#fff}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--card);border-top:2px solid var(--ln);box-shadow:0 -10px 28px rgba(0,0,0,.45);padding:10px 8px 14px}
+.bottom-nav-inner{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.nav-btn{margin:0;min-height:64px;padding:10px 4px;border-radius:15px;background:var(--card2);color:var(--mu);font-size:12px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid var(--ln)}
+.nav-btn span:first-child{font-size:20px;line-height:1}
+.nav-btn.on{background:var(--ac);color:#fff;border-color:transparent;transform:translateY(-2px)}
 </style>
 </head>
 <body>
@@ -78,7 +79,7 @@ canvas{width:100%;height:190px;background:var(--card2);border-radius:14px;border
     </div>
 
     <div class="cd-box">
-      <div class="row"><span class="lv-pill" id="lvBadge">LVL 1/300</span><strong id="rankLbl">Novice</strong></div>
+      <div class="row"><span class="lv-pill" id="lvBadge">LVL 1/300</span><strong id="rankLbl">Novice</strong><span class="chip" id="streamBadge" style="padding:4px 9px;font-size:11px">Maths</span></div>
       <div class="mu" id="xpLbl">0 / 120 XP (0 total)</div>
       <div style="width:100%"><div class="bar"><div id="xpBar" style="width:0%"></div></div></div>
     </div>
@@ -168,6 +169,11 @@ canvas{width:100%;height:190px;background:var(--card2);border-radius:14px;border
   <section id="p-set" class="page">
     <div class="card">
       <strong id="lblSetTitle">Settings</strong>
+      <label id="lblStream">Stream (Maths OR Bio — Cannot mix Applied/Pure with Bio)</label>
+      <select id="sStream" onchange="setStream(this.value)">
+        <option value="maths">Maths (Pure Maths, Applied Maths, Physics, Chemistry)</option>
+        <option value="bio">Bio (Biology, Physics, Chemistry)</option>
+      </select>
       <label id="lblSDate">Custom Date</label><input id="sDate" type="date" onchange="S.customDate=this.value;save()">
       <div class="row" style="margin-top:12px">
         <button class="sec" id="btnExp" onclick="expData()">Export JSON</button>
@@ -191,10 +197,16 @@ canvas{width:100%;height:190px;background:var(--card2);border-radius:14px;border
 </nav>
 
 <script>
-const SUBS=[
-  {n:"Pure Maths",c:"#8b5cf6"},{n:"Applied Maths",c:"#f59e0b"},
-  {n:"Physics",c:"#06b6d4"},{n:"Chemistry",c:"#10b981"}
-];
+const STREAMS={
+  maths:[
+    {n:"Pure Maths",c:"#8b5cf6"},{n:"Applied Maths",c:"#f59e0b"},
+    {n:"Physics",c:"#06b6d4"},{n:"Chemistry",c:"#10b981"}
+  ],
+  bio:[
+    {n:"Biology",c:"#22c55e"},{n:"Physics",c:"#06b6d4"},{n:"Chemistry",c:"#10b981"}
+  ]
+};
+const ALL_SUBS=["Pure Maths","Applied Maths","Biology","Physics","Chemistry"];
 const YEARS=Array.from({length:27},(_,i)=>2000+i);
 const TIERS=[{p:35,n:"Bronze Spark",w:"⭐"},{p:40,n:"Iron Focus",w:"⭐⭐"},{p:50,n:"Silver Mind",w:"⭐⭐⭐"},{p:60,n:"Gold Surge",w:"⭐⭐⭐⭐"},{p:70,n:"Emerald Core",w:"⭐⭐⭐⭐⭐"},{p:75,n:"Sapphire Edge",w:"💎"},{p:80,n:"Ruby Blaze",w:"💎💎"},{p:85,n:"Royal Crown",w:"👑"},{p:90,n:"Mythic Nova",w:"🔥👑"},{p:95,n:"A/L Legend",w:"⚡👑🌟"}];
 const LANG={
@@ -208,9 +220,10 @@ const LANG={
     start:"Start",pause:"Pause",reset:"Reset",tmSub:"Subject",tmNote:"Note",tmPh:"Past paper / revision",saveTimer:"Save Timer to Daily Log (+XP)",
     manualLog:"Manual Study Log",lDate:"Date",lHrs:"Hours",lSub:"Subject",lNote:"Work Done",saveLog:"Save Log",
     pastTitle:"Past Papers (2000 - 2026)",pracTitle:"Physics Practicals (42)",modTitle:"Module Papers",mSub:"Subject",mNo:"Paper No.",mMark:"Marks (0-100)",btnAddMod:"Add Module",
-    giftTitle:"Mystery Gifts & Milestones",setTitle:"Settings",sDate:"Custom Date",exp:"Export JSON",imp:"Import JSON",resetAll:"Reset All Data",
+    giftTitle:"Mystery Gifts & Milestones",setTitle:"Settings",streamLbl:"Stream (Maths OR Bio — Cannot mix Applied/Pure with Bio)",sDate:"Custom Date",exp:"Export JSON",imp:"Import JSON",resetAll:"Reset All Data",
     unlocked:"UNLOCKED",locked:"LOCKED",saved:"Saved!",timerSaved:"Timer saved to Log!",imported:"Imported!",timerZero:"Timer is 0",
     giftToast:"Gift",level15Toast:"15h+ Level Up!",pastSub:"Past Papers",avgLbl:"Avg",confirmReset:"Reset all data?",invalidJson:"Invalid JSON",
+    streamLocked:"Applied/Pure Maths cannot be used with Bio!",
     statFmt:(h,p,g)=>`${h}h • ${p}/42 Prac • ${g} Gifts`,xpFmt:(r,x)=>`${r} / 120 XP (${x} total)`
   },
   si:{
@@ -223,9 +236,10 @@ const LANG={
     start:"ආරම්භ",pause:"නවත්වන්න",reset:"යළි සකසන්න",tmSub:"විෂය",tmNote:"සටහන",tmPh:"පසුගිය ප්‍රශ්න පත්‍ර / පුනරීක්ෂණ",saveTimer:"ටයිමරය දෛනික සටහනට සුරකින්න (+XP)",
     manualLog:"අතින් අධ්‍යයන සටහන",lDate:"දිනය",lHrs:"පැය ගණන",lSub:"විෂය",lNote:"කළ වැඩ",saveLog:"සටහන සුරකින්න",
     pastTitle:"පසුගිය ප්‍රශ්න පත්‍ර (2000 - 2026)",pracTitle:"භෞතික විද්‍යා ප්‍රායෝගික (42)",modTitle:"මොඩියුල් ප්‍රශ්න පත්‍ර",mSub:"විෂය",mNo:"පත්‍ර අංකය",mMark:"ලකුණු (0-100)",btnAddMod:"මොඩියුල් එක් කරන්න",
-    giftTitle:"අභිරහස් තෑගි සහ සන්ධිස්ථාන",setTitle:"සැකසුම්",sDate:"වෙනස් දිනය",exp:"JSON බාගන්න",imp:"JSON ආයාත කරන්න",resetAll:"සියලු දත්ත මකන්න",
+    giftTitle:"අභිරහස් තෑගි සහ සන්ධිස්ථාන",setTitle:"සැකසුම්",streamLbl:"විෂය ධාරාව (Maths හෝ Bio — Applied/Pure සහ Bio එකට බැහැ)",sDate:"වෙනස් දිනය",exp:"JSON බාගන්න",imp:"JSON ආයාත කරන්න",resetAll:"සියලු දත්ත මකන්න",
     unlocked:"ලැබුණා",locked:"අගුළු දමා ඇත",saved:"සුරැකුණා!",timerSaved:"ටයිමරය සටහනට එක් වුණා!",imported:"ආයාත වුණා!",timerZero:"ටයිමරය 0යි",
     giftToast:"තෑග්ග",level15Toast:"පැය 15+ ලෙවෙල් ඉහළ ගියා!",pastSub:"ප්‍රශ්න පත්‍ර",avgLbl:"සාමාන්‍ය",confirmReset:"සියලු දත්ත මකන්නද?",invalidJson:"වලංගු නොවන JSON",
+    streamLocked:"Bio කරන කෙනාට Applied/Pure Maths කරන්න බැහැ!",
     statFmt:(h,p,g)=>`පැය ${h} • ${p}/42 ප්‍රායෝගික • තෑගි ${g}`,xpFmt:(r,x)=>`${r} / 120 XP (මුළු ${x})`
   },
   ta:{
@@ -238,22 +252,24 @@ const LANG={
     start:"தொடங்கு",pause:"நிறுத்து",reset:"மீட்டமை",tmSub:"பாடம்",tmNote:"குறிப்பு",tmPh:"பழைய வினாத்தாள் / மீள்பார்வை",saveTimer:"டைமரை பதிவில் சேமி (+XP)",
     manualLog:"கைமுறை படிப்பு பதிவு",lDate:"திகதி",lHrs:"மணிநேரம்",lSub:"பாடம்",lNote:"செய்த வேலை",saveLog:"பதிவை சேமி",
     pastTitle:"கடந்த கால வினாத்தாள்கள் (2000 - 2026)",pracTitle:"பௌதீகவியல் செய்முறைகள் (42)",modTitle:"தொகுதி வினாத்தாள்கள்",mSub:"பாடம்",mNo:"தாள் எண்",mMark:"புள்ளிகள் (0-100)",btnAddMod:"தொகுதி சேர்க்க",
-    giftTitle:"மர்மப் பரிசுகள் & மைல்கற்கள்",setTitle:"அமைப்புகள்",sDate:"தனிப்பயன் திகதி",exp:"JSON ஏற்றுமதி",imp:"JSON இறக்குமதி",resetAll:"அனைத்து தரவையும் அழி",
+    giftTitle:"மர்மப் பரிசுகள் & மைல்கற்கள்",setTitle:"அமைப்புகள்",streamLbl:"பிரிவு (Maths அல்லது Bio — இரண்டும் கலக்க முடியாது)",sDate:"தனிப்பயன் திகதி",exp:"JSON ஏற்றுமதி",imp:"JSON இறக்குமதி",resetAll:"அனைத்து தரவையும் அழி",
     unlocked:"திறக்கப்பட்டது",locked:"பூட்டப்பட்டது",saved:"சேமிக்கப்பட்டது!",timerSaved:"டைமர் பதிவில் சேமிக்கப்பட்டது!",imported:"இறக்குமதி செய்யப்பட்டது!",timerZero:"டைமர் 0",
     giftToast:"பரிசு",level15Toast:"15ம+ நிலை உயர்வு!",pastSub:"வினாத்தாள்கள்",avgLbl:"சராசரி",confirmReset:"அனைத்து தரவையும் அழிக்கவா?",invalidJson:"தவறான JSON",
+    streamLocked:"Bio பிரிவில் Applied/Pure Maths சேர்க்க முடியாது!",
     statFmt:(h,p,g)=>`${h}ம • ${p}/42 செய்முறை • ${g} பரிசு`,xpFmt:(r,x)=>`${r} / 120 XP (மொத்தம் ${x})`
   }
 };
-const KEY="sm_al2027_v4";
-let curSub=SUBS[0].n, curPage="dash", tSec=0, tInt=null, restOn=false;
+const KEY="sm_al2027_v5";
+let curSub="Pure Maths", curPage="dash", tSec=0, tInt=null, restOn=false;
 
 function defState(){
-  const past={};SUBS.forEach(s=>{past[s.n]={};YEARS.forEach(y=>past[s.n][y]={done:false,marks:""});});
-  return{lang:"si",theme:"dark",customDate:"",past,prac:Array.from({length:42},(_,i)=>({id:i+1,done:false})),mods:[],logs:[],tasks:[],d15:[],ms:[]};
+  const past={};ALL_SUBS.forEach(s=>{past[s]={};YEARS.forEach(y=>past[s][y]={done:false,marks:""});});
+  return{lang:"si",theme:"dark",stream:"maths",customDate:"",past,prac:Array.from({length:42},(_,i)=>({id:i+1,done:false})),mods:[],logs:[],tasks:[],d15:[],ms:[]};
 }
-let S=(()=>{try{return{...defState(),...JSON.parse(localStorage.getItem(KEY)||"{}")};}catch{return defState();}})();
+let S=(()=>{try{const raw={...defState(),...JSON.parse(localStorage.getItem(KEY)||"{}")};ALL_SUBS.forEach(s=>{raw.past[s]=raw.past[s]||{};YEARS.forEach(y=>{raw.past[s][y]=raw.past[s][y]||{done:false,marks:""};});});return raw;}catch{return defState();}})();
 const L=()=>LANG[S.lang]||LANG.en;
-const toast=m=>{const e=document.getElementById("toast");e.textContent=m;e.style.display="block";clearTimeout(window._t);window._t=setTimeout(()=>e.style.display="none",2400);};
+const subs=()=>STREAMS[S.stream]||STREAMS.maths;
+const toast=m=>{const e=document.getElementById("toast");e.textContent=m;e.style.display="block";clearTimeout(window._t);window._t=setTimeout(()=>e.style.display="none",2600);};
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));render();};
 function go(id,b){
   curPage=id;
@@ -266,6 +282,12 @@ function go(id,b){
 function setLang(l){S.lang=l;document.documentElement.lang=l;save();}
 function toggleTheme(){S.theme=S.theme==="dark"?"light":"dark";save();}
 function toggleRest(){restOn=!restOn;document.getElementById("restBanner").style.display=restOn?"block":"none";if(restOn)pauseTimer();}
+function setStream(st){
+  S.stream=(st==="bio")?"bio":"maths";
+  curSub=subs()[0].n;
+  save();
+  toast(L().saved);
+}
 
 function fmtSec(s){const h=String(Math.floor(s/3600)).padStart(2,"0"),m=String(Math.floor(s%3600/60)).padStart(2,"0"),sc=String(s%60).padStart(2,"0");return`${h}:${m}:${sc}`;}
 function startTimer(){if(tInt)return;restOn=false;document.getElementById("restBanner").style.display="none";tInt=setInterval(()=>{tSec++;tDisplay.textContent=fmtSec(tSec);},1000);}
@@ -274,13 +296,15 @@ function resetTimer(){pauseTimer();tSec=0;tDisplay.textContent="00:00:00";}
 function saveTimerLog(){
   const hrs=Number((tSec/3600).toFixed(2));
   if(hrs<=0){toast(L().timerZero);return;}
-  S.logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),hrs,sub:tmSub.value,note:tmNote.value.trim()||L().timerTitle});
+  const sub=tmSub.value;
+  if(!subs().some(x=>x.n===sub)){toast(L().streamLocked);return;}
+  S.logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),hrs,sub,note:tmNote.value.trim()||L().timerTitle});
   tmNote.value="";resetTimer();save();toast(L().timerSaved);
 }
 
 function calc(){
   let xp=0,bonus=0,gifts=[];
-  SUBS.forEach(s=>{
+  subs().forEach(s=>{
     let ms=[];
     YEARS.forEach(y=>{const it=S.past[s.n][y];if(it.done)xp+=25;if(it.marks!==""){const n=Number(it.marks);xp+=Math.round(n*.5);ms.push(n);}});
     S.mods.filter(m=>m.sub===s.n).forEach(m=>{xp+=20+Math.round(Number(m.marks||0)*.5);ms.push(Number(m.marks||0));});
@@ -291,15 +315,36 @@ function calc(){
   S.logs.forEach(l=>{const h=Number(l.hrs||0);xp+=Math.round(h*12);if(h>=15&&l.date){gifts.push({k:"15-"+l.date,t:"15h+ "+l.date});if(!S.d15.includes(l.date)){S.d15.push(l.date);bonus++;toast("⚡ "+L().level15Toast);}}});
   return{xp,lv:Math.min(300,Math.floor(xp/120)+1+bonus),rem:xp%120,gifts};
 }
-function addMod(){const sub=mSub.value,no=mNo.value.trim()||("MOD-"+(S.mods.length+1)),marks=Math.max(0,Math.min(100,Number(mMark.value||0)));S.mods.push({id:Date.now(),sub,no,marks});mNo.value=mMark.value="";save();toast(L().saved);}
-function addLog(){const date=lDate.value||new Date().toISOString().slice(0,10),hrs=Number(lHrs.value||0),sub=lSub.value,note=lNote.value.trim();S.logs.unshift({id:Date.now(),date,hrs,sub,note});lHrs.value=lNote.value="";save();toast(L().saved);}
-function addTask(){const date=tDate.value||new Date().toISOString().slice(0,10),sub=tSub.value,title=tTitle.value.trim();if(!title)return;S.tasks.unshift({id:Date.now(),date,sub,title,done:false});tTitle.value="";save();toast(L().saved);}
+function addMod(){
+  const sub=mSub.value;
+  if(!subs().some(x=>x.n===sub)){toast(L().streamLocked);return;}
+  const no=mNo.value.trim()||("MOD-"+(S.mods.length+1)),marks=Math.max(0,Math.min(100,Number(mMark.value||0)));
+  S.mods.push({id:Date.now(),sub,no,marks});mNo.value=mMark.value="";save();toast(L().saved);
+}
+function addLog(){
+  const sub=lSub.value;
+  if(!subs().some(x=>x.n===sub)){toast(L().streamLocked);return;}
+  const date=lDate.value||new Date().toISOString().slice(0,10),hrs=Number(lHrs.value||0),note=lNote.value.trim();
+  S.logs.unshift({id:Date.now(),date,hrs,sub,note});lHrs.value=lNote.value="";save();toast(L().saved);
+}
+function addTask(){
+  const sub=tSub.value;
+  if(!subs().some(x=>x.n===sub)){toast(L().streamLocked);return;}
+  const date=tDate.value||new Date().toISOString().slice(0,10),title=tTitle.value.trim();
+  if(!title)return;S.tasks.unshift({id:Date.now(),date,sub,title,done:false});tTitle.value="";save();toast(L().saved);
+}
 function expData(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));a.download="student-with-sm.json";a.click();}
-function impData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S={...defState(),...JSON.parse(r.result)};save();toast(L().imported);}catch{alert(L().invalidJson);}};r.readAsText(f);}
-function resetData(){if(!confirm(L().confirmReset))return;localStorage.removeItem(KEY);S=defState();save();}
+function impData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S={...defState(),...JSON.parse(r.result)};curSub=subs()[0].n;save();toast(L().imported);}catch{alert(L().invalidJson);}};r.readAsText(f);}
+function resetData(){if(!confirm(L().confirmReset))return;localStorage.removeItem(KEY);S=defState();curSub=subs()[0].n;save();}
 
 function line(id,vals,col){const c=document.getElementById(id);if(!c)return;const ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle="rgba(148,163,200,.22)";for(let i=0;i<=4;i++){const y=16+i*(h-36)/4;ctx.beginPath();ctx.moveTo(32,y);ctx.lineTo(w-12,y);ctx.stroke();}if(!vals.length){ctx.fillStyle="#94a3c8";ctx.font="14px sans-serif";ctx.fillText("--",40,h/2);return;}const mx=Math.max(100,...vals);ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();vals.forEach((v,i)=>{const x=32+i*(w-48)/Math.max(1,vals.length-1),y=h-20-(v/mx)*(h-38);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();}
-function charts(){line("cPast",YEARS.filter(y=>S.past[curSub][y].marks!=="").map(y=>Number(S.past[curSub][y].marks)),"#8b5cf6");line("cMod",S.mods.filter(m=>m.sub===curSub).map(m=>Number(m.marks)),"#10b981");line("cStudy",[...S.logs].reverse().slice(-14).map(l=>Number(l.hrs)),"#f59e0b");}
+function charts(){
+  const activeSubs=subs();
+  if(!activeSubs.some(x=>x.n===curSub))curSub=activeSubs[0].n;
+  line("cPast",YEARS.filter(y=>S.past[curSub][y].marks!=="").map(y=>Number(S.past[curSub][y].marks)),"#8b5cf6");
+  line("cMod",S.mods.filter(m=>m.sub===curSub).map(m=>Number(m.marks)),"#10b981");
+  line("cStudy",[...S.logs].reverse().slice(-14).map(l=>Number(l.hrs)),"#f59e0b");
+}
 
 function tickClock(){
   const now=new Date();
@@ -312,6 +357,7 @@ function applyLang(){
   const t=L();
   document.documentElement.lang=S.lang;
   lEn.classList.toggle("on",S.lang==="en");lSi.classList.toggle("on",S.lang==="si");lTa.classList.toggle("on",S.lang==="ta");
+  streamBadge.textContent=S.stream==="bio"?"BIO":"MATHS";
   restBanner.textContent=t.restBanner;restBtn.textContent=t.restBtn;
   lblTarget.textContent=t.target;cdDL.textContent=t.d;cdHL.textContent=t.h;cdML.textContent=t.m;cdSL.textContent=t.s;
   navDash.textContent=t.navDash;navTimer.textContent=t.navTimer;navPapers.textContent=t.navPapers;navMods.textContent=t.navMods;navGifts.textContent=t.navGifts;navSet.textContent=t.navSet;
@@ -321,13 +367,18 @@ function applyLang(){
   lblTmSub.textContent=t.tmSub;lblTmNote.textContent=t.tmNote;tmNote.placeholder=t.tmPh;btnSaveTimer.textContent=t.saveTimer;
   lblManualLog.textContent=t.manualLog;lblLDate.textContent=t.lDate;lblLHrs.textContent=t.lHrs;lblLSub.textContent=t.lSub;lblLNote.textContent=t.lNote;btnSaveLog.textContent=t.saveLog;
   lblPastTitle.textContent=t.pastTitle;lblPracTitle.textContent=t.pracTitle;lblModTitle.textContent=t.modTitle;lblMSub.textContent=t.mSub;lblMNo.textContent=t.mNo;lblMMark.textContent=t.mMark;btnAddMod.textContent=t.btnAddMod;
-  lblGiftTitle.textContent=t.giftTitle;lblSetTitle.textContent=t.setTitle;lblSDate.textContent=t.sDate;btnExp.textContent=t.exp;btnImp.textContent=t.imp;btnResetAll.textContent=t.resetAll;
+  lblGiftTitle.textContent=t.giftTitle;lblSetTitle.textContent=t.setTitle;lblStream.textContent=t.streamLbl;lblSDate.textContent=t.sDate;btnExp.textContent=t.exp;btnImp.textContent=t.imp;btnResetAll.textContent=t.resetAll;
 }
 
 function render(){
   document.documentElement.setAttribute("data-theme",S.theme);
+  sStream.value=S.stream||"maths";
   sDate.value=S.customDate||"";
   applyLang();
+
+  const activeSubs=subs();
+  if(!activeSubs.some(x=>x.n===curSub))curSub=activeSubs[0].n;
+  const allowedNames=activeSubs.map(x=>x.n);
 
   const t=L(),{xp,lv,rem,gifts}=calc();
   lvBadge.textContent=`LVL ${lv}/300`;
@@ -335,25 +386,29 @@ function render(){
   xpLbl.textContent=t.xpFmt(rem,xp);
   xpBar.style.width=Math.round(rem/120*100)+"%";
 
-  const hrs=S.logs.reduce((a,b)=>a+Number(b.hrs||0),0);
+  const hrs=S.logs.filter(l=>allowedNames.includes(l.sub)).reduce((a,b)=>a+Number(b.hrs||0),0);
   const pd=S.prac.filter(p=>p.done).length;
   statSummary.textContent=t.statFmt(hrs.toFixed(1),pd,gifts.length);
 
-  subCards.innerHTML=SUBS.map(s=>{
+  subCards.innerHTML=activeSubs.map(s=>{
     const done=YEARS.filter(y=>S.past[s.n][y].done).length;
     const ms=YEARS.map(y=>S.past[s.n][y].marks).filter(v=>v!=="").map(Number);
     const avg=ms.length?(ms.reduce((a,b)=>a+b,0)/ms.length).toFixed(0)+"%":"--%";
     return`<div class="sub-card" style="border-left-color:${s.c}"><div style="color:${s.c};font-weight:900">${s.n}</div><div class="sub-pct">${avg}</div><div class="mu">${done}/27 ${t.pastSub}</div></div>`;
   }).join("");
 
-  [mSub,lSub,tmSub,tSub].forEach(sel=>{const v=sel.value||SUBS[0].n;sel.innerHTML=SUBS.map(s=>`<option>${s.n}</option>`).join("");sel.value=v;});
-  subPills.innerHTML=SUBS.map(s=>`<div class="pill ${s.n===curSub?"on":""}" onclick="curSub='${s.n}';render()">${s.n}</div>`).join("");
+  [mSub,lSub,tmSub,tSub].forEach(sel=>{
+    const v=allowedNames.includes(sel.value)?sel.value:activeSubs[0].n;
+    sel.innerHTML=activeSubs.map(s=>`<option>${s.n}</option>`).join("");
+    sel.value=v;
+  });
+  subPills.innerHTML=activeSubs.map(s=>`<div class="pill ${s.n===curSub?"on":""}" onclick="curSub='${s.n}';render()">${s.n}</div>`).join("");
   pastGrid.innerHTML=YEARS.map(y=>{const it=S.past[curSub][y];return`<div class="pbox"><div class="row between"><strong>${y}</strong><input type="checkbox" class="chk" ${it.done?"checked":""} onchange="S.past['${curSub}'][${y}].done=this.checked;save()"></div><input type="number" min="0" max="100" placeholder="${t.avgLbl}" value="${it.marks}" style="margin-top:6px;padding:5px;font-size:12px" onchange="S.past['${curSub}'][${y}].marks=this.value;save()"></div>`;}).join("");
   pracGrid.innerHTML=S.prac.map((p,i)=>`<div class="pbox row between"><span>P-${p.id}</span><input type="checkbox" class="chk" ${p.done?"checked":""} onchange="S.prac[${i}].done=this.checked;save()"></div>`).join("");
   pBar.style.width=Math.round(pd/42*100)+"%";
-  mList.innerHTML=S.mods.map(m=>`<div class="item"><div><strong>${m.sub}</strong> - ${m.no}</div><div class="row"><span class="lv-pill">${m.marks}%</span><button class="sm bad" onclick="S.mods=S.mods.filter(x=>x.id!==${m.id});save()">X</button></div></div>`).join("");
-  lList.innerHTML=S.logs.map(l=>`<div class="item"><div><strong>${l.date}</strong> • ${l.sub} • <strong>${l.hrs}h</strong><div class="mu">${l.note||""}</div></div><button class="sm bad" onclick="S.logs=S.logs.filter(x=>x.id!==${l.id});save()">X</button></div>`).join("");
-  tList.innerHTML=S.tasks.map(k=>`<div class="item"><div class="row"><input type="checkbox" class="chk" ${k.done?"checked":""} onchange="k.done=this.checked;save()"><div><strong>${k.date}</strong> • ${k.sub} - ${k.title}</div></div><button class="sm bad" onclick="S.tasks=S.tasks.filter(x=>x.id!==${k.id});save()">X</button></div>`).join("");
+  mList.innerHTML=S.mods.filter(m=>allowedNames.includes(m.sub)).map(m=>`<div class="item"><div><strong>${m.sub}</strong> - ${m.no}</div><div class="row"><span class="lv-pill">${m.marks}%</span><button class="sm bad" onclick="S.mods=S.mods.filter(x=>x.id!==${m.id});save()">X</button></div></div>`).join("");
+  lList.innerHTML=S.logs.filter(l=>allowedNames.includes(l.sub)).map(l=>`<div class="item"><div><strong>${l.date}</strong> • ${l.sub} • <strong>${l.hrs}h</strong><div class="mu">${l.note||""}</div></div><button class="sm bad" onclick="S.logs=S.logs.filter(x=>x.id!==${l.id});save()">X</button></div>`).join("");
+  tList.innerHTML=S.tasks.filter(k=>allowedNames.includes(k.sub)).map(k=>`<div class="item"><div class="row"><input type="checkbox" class="chk" ${k.done?"checked":""} onchange="k.done=this.checked;save()"><div><strong>${k.date}</strong> • ${k.sub} - ${k.title}</div></div><button class="sm bad" onclick="S.tasks=S.tasks.filter(x=>x.id!==${k.id});save()">X</button></div>`).join("");
   gGrid.innerHTML=TIERS.map(r=>{const on=gifts.some(g=>g.t.includes(r.p+"%"));return`<div class="gift ${on?"on":""}"><strong>${r.w} ${r.n}</strong><div class="mu">${r.p}%</div><span class="lv-pill" style="display:inline-block;margin-top:6px">${on?t.unlocked:t.locked}</span></div>`;}).join("")+S.d15.map(d=>`<div class="gift on"><strong>⚡ 15h+</strong><div class="mu">${d}</div><span class="lv-pill" style="display:inline-block;margin-top:6px">${t.unlocked}</span></div>`).join("");
   document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("on",b.dataset.page===curPage));
   tickClock();charts();
