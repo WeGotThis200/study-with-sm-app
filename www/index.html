@@ -100,7 +100,7 @@ canvas{width:100%;height:190px;background:var(--card2);border-radius:14px;border
     </div>
 
     <div class="card">
-      <div class="mu" style="margin-bottom:6px" id="lblStudyChart">Daily Study Hours Chart</div>
+      <div class="mu" style="margin-bottom:6px" id="lblStudyChart">Daily Study & Tick Progress Chart</div>
       <canvas id="cStudy" width="800" height="190"></canvas>
       <div id="lList"></div>
     </div>
@@ -198,79 +198,75 @@ canvas{width:100%;height:190px;background:var(--card2);border-radius:14px;border
 
 <script>
 const STREAMS={
-  maths:[
-    {n:"Pure Maths",c:"#8b5cf6"},{n:"Applied Maths",c:"#f59e0b"},
-    {n:"Physics",c:"#06b6d4"},{n:"Chemistry",c:"#10b981"}
-  ],
-  bio:[
-    {n:"Biology",c:"#22c55e"},{n:"Physics",c:"#06b6d4"},{n:"Chemistry",c:"#10b981"}
-  ]
+  maths:[{n:"Pure Maths",c:"#8b5cf6"},{n:"Applied Maths",c:"#f59e0b"},{n:"Physics",c:"#06b6d4"},{n:"Chemistry",c:"#10b981"}],
+  bio:[{n:"Biology",c:"#22c55e"},{n:"Physics",c:"#06b6d4"},{n:"Chemistry",c:"#10b981"}]
 };
 const ALL_SUBS=["Pure Maths","Applied Maths","Biology","Physics","Chemistry"];
 const YEARS=Array.from({length:27},(_,i)=>2000+i);
 const TIERS=[{p:35,n:"Bronze Spark",w:"⭐"},{p:40,n:"Iron Focus",w:"⭐⭐"},{p:50,n:"Silver Mind",w:"⭐⭐⭐"},{p:60,n:"Gold Surge",w:"⭐⭐⭐⭐"},{p:70,n:"Emerald Core",w:"⭐⭐⭐⭐⭐"},{p:75,n:"Sapphire Edge",w:"💎"},{p:80,n:"Ruby Blaze",w:"💎💎"},{p:85,n:"Royal Crown",w:"👑"},{p:90,n:"Mythic Nova",w:"🔥👑"},{p:95,n:"A/L Legend",w:"⚡👑🌟"}];
 const LANG={
-  en:{
-    target:"TARGET EXAM",d:"D",h:"H",m:"M",s:"S",
-    restBanner:"☕ Rest Mode ON — Relax & recharge!",restBtn:"☕ Rest",
-    ranks:["Novice","Scholar","Master","Grandmaster"],
-    navDash:"Dashboard",navTimer:"Timer",navPapers:"Papers",navMods:"Modules",navGifts:"Gifts",navSet:"Settings",
-    addTask:"Add Today / Tomorrow Task (+15 XP)",tDate:"Date",tSub:"Subject",tTask:"Task",tPh:"What do you need to finish?",btnAddTask:"Add Task",
-    studyChart:"Daily Study Hours Chart",timerTitle:"Big Study Timer",t15:"15h+ Bonus Ready",
-    start:"Start",pause:"Pause",reset:"Reset",tmSub:"Subject",tmNote:"Note",tmPh:"Past paper / revision",saveTimer:"Save Timer to Daily Log (+XP)",
-    manualLog:"Manual Study Log",lDate:"Date",lHrs:"Hours",lSub:"Subject",lNote:"Work Done",saveLog:"Save Log",
-    pastTitle:"Past Papers (2000 - 2026)",pracTitle:"Physics Practicals (42)",modTitle:"Module Papers",mSub:"Subject",mNo:"Paper No.",mMark:"Marks (0-100)",btnAddMod:"Add Module",
-    giftTitle:"Mystery Gifts & Milestones",setTitle:"Settings",streamLbl:"Stream (Maths OR Bio — Cannot mix Applied/Pure with Bio)",sDate:"Custom Date",exp:"Export JSON",imp:"Import JSON",resetAll:"Reset All Data",
-    unlocked:"UNLOCKED",locked:"LOCKED",saved:"Saved!",timerSaved:"Timer saved to Log!",imported:"Imported!",timerZero:"Timer is 0",
-    giftToast:"Gift",level15Toast:"15h+ Level Up!",pastSub:"Past Papers",avgLbl:"Avg",confirmReset:"Reset all data?",invalidJson:"Invalid JSON",
-    streamLocked:"Applied/Pure Maths cannot be used with Bio!",
-    statFmt:(h,p,g)=>`${h}h • ${p}/42 Prac • ${g} Gifts`,xpFmt:(r,x)=>`${r} / 120 XP (${x} total)`
-  },
-  si:{
-    target:"ඉලක්ක විභාගය",d:"දින",h:"පැය",m:"මිනි",s:"තත්",
-    restBanner:"☕ විවේක මාදිලිය ක්‍රියාත්මකයි — ටිකක් විවේක ගන්න!",restBtn:"☕ විවේක",
-    ranks:["ආරම්භක","ශිෂ්‍ය","ප්‍රවීණ","ශ්‍රේෂ්ඨ"],
-    navDash:"මුල",navTimer:"ටයිමර්",navPapers:"පේපර්",navMods:"මොඩියුල්",navGifts:"තෑගි",navSet:"සැකසුම්",
-    addTask:"අද / හෙට වැඩ එක් කරන්න (+15 XP)",tDate:"දිනය",tSub:"විෂය",tTask:"කාර්යය",tPh:"අවසන් කරන්න ඕනේ මොකක්ද?",btnAddTask:"වැඩ එක් කරන්න",
-    studyChart:"දෛනික අධ්‍යයන පැය ප්‍රස්ථාරය",timerTitle:"ලොකු අධ්‍යයන ටයිමරය",t15:"පැය 15+ බෝනස් සූදානම්",
-    start:"ආරම්භ",pause:"නවත්වන්න",reset:"යළි සකසන්න",tmSub:"විෂය",tmNote:"සටහන",tmPh:"පසුගිය ප්‍රශ්න පත්‍ර / පුනරීක්ෂණ",saveTimer:"ටයිමරය දෛනික සටහනට සුරකින්න (+XP)",
-    manualLog:"අතින් අධ්‍යයන සටහන",lDate:"දිනය",lHrs:"පැය ගණන",lSub:"විෂය",lNote:"කළ වැඩ",saveLog:"සටහන සුරකින්න",
-    pastTitle:"පසුගිය ප්‍රශ්න පත්‍ර (2000 - 2026)",pracTitle:"භෞතික විද්‍යා ප්‍රායෝගික (42)",modTitle:"මොඩියුල් ප්‍රශ්න පත්‍ර",mSub:"විෂය",mNo:"පත්‍ර අංකය",mMark:"ලකුණු (0-100)",btnAddMod:"මොඩියුල් එක් කරන්න",
-    giftTitle:"අභිරහස් තෑගි සහ සන්ධිස්ථාන",setTitle:"සැකසුම්",streamLbl:"විෂය ධාරාව (Maths හෝ Bio — Applied/Pure සහ Bio එකට බැහැ)",sDate:"වෙනස් දිනය",exp:"JSON බාගන්න",imp:"JSON ආයාත කරන්න",resetAll:"සියලු දත්ත මකන්න",
-    unlocked:"ලැබුණා",locked:"අගුළු දමා ඇත",saved:"සුරැකුණා!",timerSaved:"ටයිමරය සටහනට එක් වුණා!",imported:"ආයාත වුණා!",timerZero:"ටයිමරය 0යි",
-    giftToast:"තෑග්ග",level15Toast:"පැය 15+ ලෙවෙල් ඉහළ ගියා!",pastSub:"ප්‍රශ්න පත්‍ර",avgLbl:"සාමාන්‍ය",confirmReset:"සියලු දත්ත මකන්නද?",invalidJson:"වලංගු නොවන JSON",
-    streamLocked:"Bio කරන කෙනාට Applied/Pure Maths කරන්න බැහැ!",
-    statFmt:(h,p,g)=>`පැය ${h} • ${p}/42 ප්‍රායෝගික • තෑගි ${g}`,xpFmt:(r,x)=>`${r} / 120 XP (මුළු ${x})`
-  },
-  ta:{
-    target:"இலக்குத் தேர்வு",d:"நா",h:"ம",m:"நி",s:"வி",
-    restBanner:"☕ ஓய்வு முறை இயக்கத்தில் உள்ளது — ஓய்வெடுங்கள்!",restBtn:"☕ ஓய்வு",
-    ranks:["தொடக்கநிலை","மாணவர்","நிபுணர்","பெருநிபுணர்"],
-    navDash:"முகப்பு",navTimer:"நேரம்",navPapers:"வினாத்தாள்",navMods:"தொகுதி",navGifts:"பரிசு",navSet:"அமைப்பு",
-    addTask:"இன்று / நாளை பணி சேர்க்க (+15 XP)",tDate:"திகதி",tSub:"பாடம்",tTask:"பணி",tPh:"எதை முடிக்க வேண்டும்?",btnAddTask:"பணி சேர்க்க",
-    studyChart:"தினசரி படிப்பு நேர விளக்கப்படம்",timerTitle:"பெரிய படிப்பு டைமர்",t15:"15ம+ போனஸ் தயார்",
-    start:"தொடங்கு",pause:"நிறுத்து",reset:"மீட்டமை",tmSub:"பாடம்",tmNote:"குறிப்பு",tmPh:"பழைய வினாத்தாள் / மீள்பார்வை",saveTimer:"டைமரை பதிவில் சேமி (+XP)",
-    manualLog:"கைமுறை படிப்பு பதிவு",lDate:"திகதி",lHrs:"மணிநேரம்",lSub:"பாடம்",lNote:"செய்த வேலை",saveLog:"பதிவை சேமி",
-    pastTitle:"கடந்த கால வினாத்தாள்கள் (2000 - 2026)",pracTitle:"பௌதீகவியல் செய்முறைகள் (42)",modTitle:"தொகுதி வினாத்தாள்கள்",mSub:"பாடம்",mNo:"தாள் எண்",mMark:"புள்ளிகள் (0-100)",btnAddMod:"தொகுதி சேர்க்க",
-    giftTitle:"மர்மப் பரிசுகள் & மைல்கற்கள்",setTitle:"அமைப்புகள்",streamLbl:"பிரிவு (Maths அல்லது Bio — இரண்டும் கலக்க முடியாது)",sDate:"தனிப்பயன் திகதி",exp:"JSON ஏற்றுமதி",imp:"JSON இறக்குமதி",resetAll:"அனைத்து தரவையும் அழி",
-    unlocked:"திறக்கப்பட்டது",locked:"பூட்டப்பட்டது",saved:"சேமிக்கப்பட்டது!",timerSaved:"டைமர் பதிவில் சேமிக்கப்பட்டது!",imported:"இறக்குமதி செய்யப்பட்டது!",timerZero:"டைமர் 0",
-    giftToast:"பரிசு",level15Toast:"15ம+ நிலை உயர்வு!",pastSub:"வினாத்தாள்கள்",avgLbl:"சராசரி",confirmReset:"அனைத்து தரவையும் அழிக்கவா?",invalidJson:"தவறான JSON",
-    streamLocked:"Bio பிரிவில் Applied/Pure Maths சேர்க்க முடியாது!",
-    statFmt:(h,p,g)=>`${h}ம • ${p}/42 செய்முறை • ${g} பரிசு`,xpFmt:(r,x)=>`${r} / 120 XP (மொத்தம் ${x})`
-  }
+  en:{target:"TARGET EXAM",d:"D",h:"H",m:"M",s:"S",restBanner:"☕ Rest Mode ON — Relax & recharge!",restBtn:"☕ Rest",ranks:["Novice","Scholar","Master","Grandmaster"],navDash:"Dashboard",navTimer:"Timer",navPapers:"Papers",navMods:"Modules",navGifts:"Gifts",navSet:"Settings",addTask:"Add Today / Tomorrow Task (+15 XP)",tDate:"Date",tSub:"Subject",tTask:"Task",tPh:"What do you need to finish?",btnAddTask:"Add Task",studyChart:"Daily Study & Tick Progress Chart",timerTitle:"Big Study Timer",t15:"15h+ Bonus Ready",start:"Start",pause:"Pause",reset:"Reset",tmSub:"Subject",tmNote:"Note",tmPh:"Past paper / revision",saveTimer:"Save Timer to Daily Log (+XP)",manualLog:"Manual Study Log",lDate:"Date",lHrs:"Hours",lSub:"Subject",lNote:"Work Done",saveLog:"Save Log",pastTitle:"Past Papers (2000 - 2026)",pracTitle:"Physics Practicals (42)",modTitle:"Module Papers",mSub:"Subject",mNo:"Paper No.",mMark:"Marks (0-100)",btnAddMod:"Add Module",giftTitle:"Mystery Gifts & Milestones",setTitle:"Settings",streamLbl:"Stream (Maths OR Bio)",sDate:"Custom Date",exp:"Export JSON",imp:"Import JSON",resetAll:"Reset All Data",unlocked:"UNLOCKED",locked:"LOCKED",saved:"Saved!",timerSaved:"Timer saved to Log!",imported:"Imported!",timerZero:"Timer is 0",giftToast:"Gift",level15Toast:"15h+ Level Up!",pastSub:"Past Papers",avgLbl:"Avg",confirmReset:"Reset all data?",invalidJson:"Invalid JSON",streamLocked:"Applied/Pure Maths cannot be used with Bio!",statFmt:(h,p,g)=>`${h}h • ${p}/42 Prac • ${g} Gifts`,xpFmt:(r,x)=>`${r} / 120 XP (${x} total)`},
+  si:{target:"ඉලක්ක විභාගය",d:"දින",h:"පැය",m:"මිනි",s:"තත්",restBanner:"☕ විවේක මාදිලිය ක්‍රියාත්මකයි — ටිකක් විවේක ගන්න!",restBtn:"☕ විවේක",ranks:["ආරම්භක","ශිෂ්‍ය","ප්‍රවීණ","ශ්‍රේෂ්ඨ"],navDash:"මුල",navTimer:"ටයිමර්",navPapers:"පේපර්",navMods:"මොඩියුල්",navGifts:"තෑගි",navSet:"සැකසුම්",addTask:"අද / හෙට වැඩ එක් කරන්න (+15 XP)",tDate:"දිනය",tSub:"විෂය",tTask:"කාර්යය",tPh:"අවසන් කරන්න ඕනේ මොකක්ද?",btnAddTask:"වැඩ එක් කරන්න",studyChart:"දෛනික අධ්‍යයන සහ ටික් ප්‍රගති ප්‍රස්ථාරය",timerTitle:"ලොකු අධ්‍යයන ටයිමරය",t15:"පැය 15+ බෝනස් සූදානම්",start:"ආරම්භ",pause:"නවත්වන්න",reset:"යළි සකසන්න",tmSub:"විෂය",tmNote:"සටහන",tmPh:"පසුගිය ප්‍රශ්න පත්‍ර / පුනරීක්ෂණ",saveTimer:"ටයිමරය දෛනික සටහනට සුරකින්න (+XP)",manualLog:"අතින් අධ්‍යයන සටහන",lDate:"දිනය",lHrs:"පැය ගණන",lSub:"විෂය",lNote:"කළ වැඩ",saveLog:"සටහන සුරකින්න",pastTitle:"පසුගිය ප්‍රශ්න පත්‍ර (2000 - 2026)",pracTitle:"භෞතික විද්‍යා ප්‍රායෝගික (42)",modTitle:"මොඩියුල් ප්‍රශ්න පත්‍ර",mSub:"විෂය",mNo:"පත්‍ර අංකය",mMark:"ලකුණු (0-100)",btnAddMod:"මොඩියුල් එක් කරන්න",giftTitle:"අභිරහස් තෑගි සහ සන්ධිස්ථාන",setTitle:"සැකසුම්",streamLbl:"විෂය ධාරාව (Maths හෝ Bio)",sDate:"වෙනස් දිනය",exp:"JSON බාගන්න",imp:"JSON ආයාත කරන්න",resetAll:"සියලු දත්ත මකන්න",unlocked:"ලැබුණා",locked:"අගුළු දමා ඇත",saved:"සුරැකුණා!",timerSaved:"ටයිමරය සටහනට එක් වුණා!",imported:"ආයාත වුණා!",timerZero:"ටයිමරය 0යි",giftToast:"තෑග්ග",level15Toast:"පැය 15+ ලෙවෙල් ඉහළ ගියා!",pastSub:"ප්‍රශ්න පත්‍ර",avgLbl:"සාමාන්‍ය",confirmReset:"සියලු දත්ත මකන්නද?",invalidJson:"වලංගු නොවන JSON",streamLocked:"Bio කරන කෙනාට Applied/Pure Maths කරන්න බැහැ!",statFmt:(h,p,g)=>`පැය ${h} • ${p}/42 ප්‍රායෝගික • තෑගි ${g}`,xpFmt:(r,x)=>`${r} / 120 XP (මුළු ${x})`},
+  ta:{target:"இலக்குத் தேர்வு",d:"நா",h:"ம",m:"நி",s:"வி",restBanner:"☕ ஓய்வு முறை இயக்கத்தில் உள்ளது — ஓய்வெடுங்கள்!",restBtn:"☕ ஓய்வு",ranks:["தொடக்கநிலை","மாணவர்","நிபுணர்","பெருநிபுணர்"],navDash:"முகப்பு",navTimer:"நேரம்",navPapers:"வினாத்தாள்",navMods:"தொகுதி",navGifts:"பரிசு",navSet:"அமைப்பு",addTask:"இன்று / நாளை பணி சேர்க்க (+15 XP)",tDate:"திகதி",tSub:"பாடம்",tTask:"பணி",tPh:"எதை முடிக்க வேண்டும்?",btnAddTask:"பணி சேர்க்க",studyChart:"தினசரி படிப்பு & டிக் முன்னேற்றம்",timerTitle:"பெரிய படிப்பு டைமர்",t15:"15ம+ போனஸ் தயார்",start:"தொடங்கு",pause:"நிறுத்து",reset:"மீட்டமை",tmSub:"பாடம்",tmNote:"குறிப்பு",tmPh:"பழைய வினாத்தாள் / மீள்பார்வை",saveTimer:"டைமரை பதிவில் சேமி (+XP)",manualLog:"கைமுறை படிப்பு பதிவு",lDate:"திகதி",lHrs:"மணிநேரம்",lSub:"பாடம்",lNote:"செய்த வேலை",saveLog:"பதிவை சேமி",pastTitle:"கடந்த கால வினாத்தாள்கள் (2000 - 2026)",pracTitle:"பௌதீகவியல் செய்முறைகள் (42)",modTitle:"தொகுதி வினாத்தாள்கள்",mSub:"பாடம்",mNo:"தாள் எண்",mMark:"புள்ளிகள் (0-100)",btnAddMod:"தொகுதி சேர்க்க",giftTitle:"மர்மப் பரிசுகள் & மைல்கற்கள்",setTitle:"அமைப்புகள்",streamLbl:"பிரிவு (Maths அல்லது Bio)",sDate:"தனிப்பயன் திகதி",exp:"JSON ஏற்றுமதி",imp:"JSON இறக்குமதி",resetAll:"அனைத்து தரவையும் அழி",unlocked:"திறக்கப்பட்டது",locked:"பூட்டப்பட்டது",saved:"சேமிக்கப்பட்டது!",timerSaved:"டைமர் பதிவில் சேமிக்கப்பட்டது!",imported:"இறக்குமதி செய்யப்பட்டது!",timerZero:"டைமர் 0",giftToast:"பரிசு",level15Toast:"15ம+ நிலை உயர்வு!",pastSub:"வினாத்தாள்கள்",avgLbl:"சராசரி",confirmReset:"அனைத்து தரவையும் அழிக்கவா?",invalidJson:"தவறான JSON",streamLocked:"Bio பிரிவில் Applied/Pure Maths சேர்க்க முடியாது!",statFmt:(h,p,g)=>`${h}ம • ${p}/42 செய்முறை • ${g} பரிசு`,xpFmt:(r,x)=>`${r} / 120 XP (மொத்தம் ${x})`}
 };
-const KEY="sm_al2027_v5";
-let curSub="Pure Maths", curPage="dash", tSec=0, tInt=null, restOn=false;
+const KEY="sm_al2027_v6";
+let curSub="Pure Maths", curPage="dash", tSec=0, tInt=null, restOn=false, memState=null;
 
 function defState(){
   const past={};ALL_SUBS.forEach(s=>{past[s]={};YEARS.forEach(y=>past[s][y]={done:false,marks:""});});
-  return{lang:"si",theme:"dark",stream:"maths",customDate:"",past,prac:Array.from({length:42},(_,i)=>({id:i+1,done:false})),mods:[],logs:[],tasks:[],d15:[],ms:[]};
+  return{lang:"si",theme:"dark",stream:"maths",customDate:"",past,prac:Array.from({length:42},(_,i)=>({id:i+1,done:false})),mods:[],logs:[],tasks:[],d15:[],ms:[],dayTicks:{}};
 }
-let S=(()=>{try{const raw={...defState(),...JSON.parse(localStorage.getItem(KEY)||"{}")};ALL_SUBS.forEach(s=>{raw.past[s]=raw.past[s]||{};YEARS.forEach(y=>{raw.past[s][y]=raw.past[s][y]||{done:false,marks:""};});});return raw;}catch{return defState();}})();
+function loadState(){
+  try{
+    const saved=localStorage.getItem(KEY);
+    const parsed=saved?JSON.parse(saved):(memState||{});
+    const raw={...defState(),...parsed};
+    raw.dayTicks=raw.dayTicks||{};
+    ALL_SUBS.forEach(s=>{raw.past[s]=raw.past[s]||{};YEARS.forEach(y=>{raw.past[s][y]=raw.past[s][y]||{done:false,marks:""};});});
+    return raw;
+  }catch{return memState||defState();}
+}
+let S=loadState();
 const L=()=>LANG[S.lang]||LANG.en;
 const subs=()=>STREAMS[S.stream]||STREAMS.maths;
 const toast=m=>{const e=document.getElementById("toast");e.textContent=m;e.style.display="block";clearTimeout(window._t);window._t=setTimeout(()=>e.style.display="none",2600);};
-const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));render();};
+function save(){
+  memState=S;
+  try{localStorage.setItem(KEY,JSON.stringify(S));}catch{}
+  render();
+}
+function bumpDayTick(dateStr,delta){
+  const d=dateStr||new Date().toISOString().slice(0,10);
+  S.dayTicks[d]=Math.max(0,(S.dayTicks[d]||0)+delta);
+}
+function toggleTask(id,checked){
+  const k=S.tasks.find(x=>x.id===id);
+  if(!k)return;
+  const prev=!!k.done;
+  k.done=!!checked;
+  if(k.done!==prev)bumpDayTick(k.date,k.done?1:-1);
+  save();
+}
+function togglePastDone(sub,year,checked){
+  const it=S.past[sub][year];
+  const prev=!!it.done;
+  it.done=!!checked;
+  if(it.done!==prev)bumpDayTick(new Date().toISOString().slice(0,10),it.done?1:-1);
+  save();
+}
+function setPastMarks(sub,year,val){
+  S.past[sub][year].marks=val;
+  save();
+}
+function togglePrac(idx,checked){
+  const p=S.prac[idx];
+  if(!p)return;
+  const prev=!!p.done;
+  p.done=!!checked;
+  if(p.done!==prev)bumpDayTick(new Date().toISOString().slice(0,10),p.done?1:-1);
+  save();
+}
+
 function go(id,b){
   curPage=id;
   document.querySelectorAll(".page").forEach(x=>x.classList.remove("on"));
@@ -282,12 +278,7 @@ function go(id,b){
 function setLang(l){S.lang=l;document.documentElement.lang=l;save();}
 function toggleTheme(){S.theme=S.theme==="dark"?"light":"dark";save();}
 function toggleRest(){restOn=!restOn;document.getElementById("restBanner").style.display=restOn?"block":"none";if(restOn)pauseTimer();}
-function setStream(st){
-  S.stream=(st==="bio")?"bio":"maths";
-  curSub=subs()[0].n;
-  save();
-  toast(L().saved);
-}
+function setStream(st){S.stream=(st==="bio")?"bio":"maths";curSub=subs()[0].n;save();toast(L().saved);}
 
 function fmtSec(s){const h=String(Math.floor(s/3600)).padStart(2,"0"),m=String(Math.floor(s%3600/60)).padStart(2,"0"),sc=String(s%60).padStart(2,"0");return`${h}:${m}:${sc}`;}
 function startTimer(){if(tInt)return;restOn=false;document.getElementById("restBanner").style.display="none";tInt=setInterval(()=>{tSec++;tDisplay.textContent=fmtSec(tSec);},1000);}
@@ -298,7 +289,9 @@ function saveTimerLog(){
   if(hrs<=0){toast(L().timerZero);return;}
   const sub=tmSub.value;
   if(!subs().some(x=>x.n===sub)){toast(L().streamLocked);return;}
-  S.logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),hrs,sub,note:tmNote.value.trim()||L().timerTitle});
+  const d=new Date().toISOString().slice(0,10);
+  S.logs.unshift({id:Date.now(),date:d,hrs,sub,note:tmNote.value.trim()||L().timerTitle});
+  bumpDayTick(d,Math.max(1,Math.round(hrs)));
   tmNote.value="";resetTimer();save();toast(L().timerSaved);
 }
 
@@ -315,35 +308,37 @@ function calc(){
   S.logs.forEach(l=>{const h=Number(l.hrs||0);xp+=Math.round(h*12);if(h>=15&&l.date){gifts.push({k:"15-"+l.date,t:"15h+ "+l.date});if(!S.d15.includes(l.date)){S.d15.push(l.date);bonus++;toast("⚡ "+L().level15Toast);}}});
   return{xp,lv:Math.min(300,Math.floor(xp/120)+1+bonus),rem:xp%120,gifts};
 }
-function addMod(){
-  const sub=mSub.value;
-  if(!subs().some(x=>x.n===sub)){toast(L().streamLocked);return;}
-  const no=mNo.value.trim()||("MOD-"+(S.mods.length+1)),marks=Math.max(0,Math.min(100,Number(mMark.value||0)));
-  S.mods.push({id:Date.now(),sub,no,marks});mNo.value=mMark.value="";save();toast(L().saved);
-}
-function addLog(){
-  const sub=lSub.value;
-  if(!subs().some(x=>x.n===sub)){toast(L().streamLocked);return;}
-  const date=lDate.value||new Date().toISOString().slice(0,10),hrs=Number(lHrs.value||0),note=lNote.value.trim();
-  S.logs.unshift({id:Date.now(),date,hrs,sub,note});lHrs.value=lNote.value="";save();toast(L().saved);
-}
-function addTask(){
-  const sub=tSub.value;
-  if(!subs().some(x=>x.n===sub)){toast(L().streamLocked);return;}
-  const date=tDate.value||new Date().toISOString().slice(0,10),title=tTitle.value.trim();
-  if(!title)return;S.tasks.unshift({id:Date.now(),date,sub,title,done:false});tTitle.value="";save();toast(L().saved);
-}
+function addMod(){const sub=mSub.value;if(!subs().some(x=>x.n===sub)){toast(L().streamLocked);return;}const no=mNo.value.trim()||("MOD-"+(S.mods.length+1)),marks=Math.max(0,Math.min(100,Number(mMark.value||0)));S.mods.push({id:Date.now(),sub,no,marks});mNo.value=mMark.value="";save();toast(L().saved);}
+function addLog(){const sub=lSub.value;if(!subs().some(x=>x.n===sub)){toast(L().streamLocked);return;}const date=lDate.value||new Date().toISOString().slice(0,10),hrs=Number(lHrs.value||0),note=lNote.value.trim();S.logs.unshift({id:Date.now(),date,hrs,sub,note});bumpDayTick(date,Math.max(1,Math.round(hrs)));lHrs.value=lNote.value="";save();toast(L().saved);}
+function addTask(){const sub=tSub.value;if(!subs().some(x=>x.n===sub)){toast(L().streamLocked);return;}const date=tDate.value||new Date().toISOString().slice(0,10),title=tTitle.value.trim();if(!title)return;S.tasks.unshift({id:Date.now(),date,sub,title,done:false});tTitle.value="";save();toast(L().saved);}
 function expData(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));a.download="student-with-sm.json";a.click();}
 function impData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S={...defState(),...JSON.parse(r.result)};curSub=subs()[0].n;save();toast(L().imported);}catch{alert(L().invalidJson);}};r.readAsText(f);}
-function resetData(){if(!confirm(L().confirmReset))return;localStorage.removeItem(KEY);S=defState();curSub=subs()[0].n;save();}
+function resetData(){if(!confirm(L().confirmReset))return;try{localStorage.removeItem(KEY);}catch{}memState=null;S=defState();curSub=subs()[0].n;save();}
 
-function line(id,vals,col){const c=document.getElementById(id);if(!c)return;const ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle="rgba(148,163,200,.22)";for(let i=0;i<=4;i++){const y=16+i*(h-36)/4;ctx.beginPath();ctx.moveTo(32,y);ctx.lineTo(w-12,y);ctx.stroke();}if(!vals.length){ctx.fillStyle="#94a3c8";ctx.font="14px sans-serif";ctx.fillText("--",40,h/2);return;}const mx=Math.max(100,...vals);ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();vals.forEach((v,i)=>{const x=32+i*(w-48)/Math.max(1,vals.length-1),y=h-20-(v/mx)*(h-38);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();}
+function line(id,vals,col,labels=[]){
+  const c=document.getElementById(id);if(!c)return;
+  const ctx=c.getContext("2d"),w=c.width,h=c.height;
+  ctx.clearRect(0,0,w,h);ctx.strokeStyle="rgba(148,163,200,.22)";
+  for(let i=0;i<=4;i++){const y=16+i*(h-38)/4;ctx.beginPath();ctx.moveTo(36,y);ctx.lineTo(w-12,y);ctx.stroke();}
+  if(!vals.length||vals.every(v=>!v)){ctx.fillStyle="#94a3c8";ctx.font="14px sans-serif";ctx.fillText("--",44,h/2);return;}
+  const mx=Math.max(5,...vals);ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();
+  vals.forEach((v,i)=>{const x=36+i*(w-52)/Math.max(1,vals.length-1),y=h-24-(v/mx)*(h-44);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+  ctx.stroke();
+  ctx.fillStyle=col;
+  vals.forEach((v,i)=>{const x=36+i*(w-52)/Math.max(1,vals.length-1),y=h-24-(v/mx)*(h-44);ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();if(labels[i]){ctx.fillStyle="#94a3c8";ctx.font="10px sans-serif";ctx.fillText(labels[i].slice(5),x-14,h-6);ctx.fillStyle=col;}});
+}
 function charts(){
   const activeSubs=subs();
   if(!activeSubs.some(x=>x.n===curSub))curSub=activeSubs[0].n;
-  line("cPast",YEARS.filter(y=>S.past[curSub][y].marks!=="").map(y=>Number(S.past[curSub][y].marks)),"#8b5cf6");
-  line("cMod",S.mods.filter(m=>m.sub===curSub).map(m=>Number(m.marks)),"#10b981");
-  line("cStudy",[...S.logs].reverse().slice(-14).map(l=>Number(l.hrs)),"#f59e0b");
+  line("cPast",YEARS.filter(y=>S.past[curSub][y].marks!=="").map(y=>Number(S.past[curSub][y].marks)),"#8b5cf6",YEARS.filter(y=>S.past[curSub][y].marks!=="").map(String));
+  line("cMod",S.mods.filter(m=>m.sub===curSub).map(m=>Number(m.marks)),"#10b981",S.mods.filter(m=>m.sub===curSub).map(m=>m.no));
+  const dates=[...new Set([...S.logs.map(l=>l.date),...Object.keys(S.dayTicks||{})])].filter(Boolean).sort().slice(-14);
+  const series=dates.map(d=>{
+    const hrs=S.logs.filter(l=>l.date===d).reduce((a,b)=>a+Number(b.hrs||0),0);
+    const ticks=Number((S.dayTicks&&S.dayTicks[d])||0);
+    return Number((hrs+ticks).toFixed(1));
+  });
+  line("cStudy",series,"#f59e0b",dates);
 }
 
 function tickClock(){
@@ -403,12 +398,12 @@ function render(){
     sel.value=v;
   });
   subPills.innerHTML=activeSubs.map(s=>`<div class="pill ${s.n===curSub?"on":""}" onclick="curSub='${s.n}';render()">${s.n}</div>`).join("");
-  pastGrid.innerHTML=YEARS.map(y=>{const it=S.past[curSub][y];return`<div class="pbox"><div class="row between"><strong>${y}</strong><input type="checkbox" class="chk" ${it.done?"checked":""} onchange="S.past['${curSub}'][${y}].done=this.checked;save()"></div><input type="number" min="0" max="100" placeholder="${t.avgLbl}" value="${it.marks}" style="margin-top:6px;padding:5px;font-size:12px" onchange="S.past['${curSub}'][${y}].marks=this.value;save()"></div>`;}).join("");
-  pracGrid.innerHTML=S.prac.map((p,i)=>`<div class="pbox row between"><span>P-${p.id}</span><input type="checkbox" class="chk" ${p.done?"checked":""} onchange="S.prac[${i}].done=this.checked;save()"></div>`).join("");
+  pastGrid.innerHTML=YEARS.map(y=>{const it=S.past[curSub][y];return`<div class="pbox"><div class="row between"><strong>${y}</strong><input type="checkbox" class="chk" ${it.done?"checked":""} onchange="togglePastDone('${curSub}',${y},this.checked)"></div><input type="number" min="0" max="100" placeholder="${t.avgLbl}" value="${it.marks}" style="margin-top:6px;padding:5px;font-size:12px" onchange="setPastMarks('${curSub}',${y},this.value)"></div>`;}).join("");
+  pracGrid.innerHTML=S.prac.map((p,i)=>`<div class="pbox row between"><span>P-${p.id}</span><input type="checkbox" class="chk" ${p.done?"checked":""} onchange="togglePrac(${i},this.checked)"></div>`).join("");
   pBar.style.width=Math.round(pd/42*100)+"%";
   mList.innerHTML=S.mods.filter(m=>allowedNames.includes(m.sub)).map(m=>`<div class="item"><div><strong>${m.sub}</strong> - ${m.no}</div><div class="row"><span class="lv-pill">${m.marks}%</span><button class="sm bad" onclick="S.mods=S.mods.filter(x=>x.id!==${m.id});save()">X</button></div></div>`).join("");
   lList.innerHTML=S.logs.filter(l=>allowedNames.includes(l.sub)).map(l=>`<div class="item"><div><strong>${l.date}</strong> • ${l.sub} • <strong>${l.hrs}h</strong><div class="mu">${l.note||""}</div></div><button class="sm bad" onclick="S.logs=S.logs.filter(x=>x.id!==${l.id});save()">X</button></div>`).join("");
-  tList.innerHTML=S.tasks.filter(k=>allowedNames.includes(k.sub)).map(k=>`<div class="item"><div class="row"><input type="checkbox" class="chk" ${k.done?"checked":""} onchange="k.done=this.checked;save()"><div><strong>${k.date}</strong> • ${k.sub} - ${k.title}</div></div><button class="sm bad" onclick="S.tasks=S.tasks.filter(x=>x.id!==${k.id});save()">X</button></div>`).join("");
+  tList.innerHTML=S.tasks.filter(k=>allowedNames.includes(k.sub)).map(k=>`<div class="item"><div class="row"><input type="checkbox" class="chk" ${k.done?"checked":""} onchange="toggleTask(${k.id},this.checked)"><div><strong>${k.date}</strong> • ${k.sub} - ${k.title}</div></div><button class="sm bad" onclick="S.tasks=S.tasks.filter(x=>x.id!==${k.id});save()">X</button></div>`).join("");
   gGrid.innerHTML=TIERS.map(r=>{const on=gifts.some(g=>g.t.includes(r.p+"%"));return`<div class="gift ${on?"on":""}"><strong>${r.w} ${r.n}</strong><div class="mu">${r.p}%</div><span class="lv-pill" style="display:inline-block;margin-top:6px">${on?t.unlocked:t.locked}</span></div>`;}).join("")+S.d15.map(d=>`<div class="gift on"><strong>⚡ 15h+</strong><div class="mu">${d}</div><span class="lv-pill" style="display:inline-block;margin-top:6px">${t.unlocked}</span></div>`).join("");
   document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("on",b.dataset.page===curPage));
   tickClock();charts();
