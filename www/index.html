@@ -7,7 +7,7 @@
 <style>
 :root{--bg:#070b16;--card:#0e1529;--card2:#151f3b;--tx:#eef2ff;--mu:#94a3c8;--ac:#7c3aed;--ac2:#3b82f6;--ok:#22c55e;--wa:#f59e0b;--bd:#ef4444;--ln:rgba(148,163,200,.18)}
 [data-theme="light"]{--bg:#f2f5fc;--card:#fff;--card2:#eef2fa;--tx:#0f172a;--mu:#52607a;--ac:#6d28d9;--ac2:#2563eb;--ok:#16a34a;--wa:#d97706;--bd:#dc2626;--ln:rgba(15,23,42,.14)}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:28px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Sinhala","Noto Sans Tamil",sans-serif;background:var(--bg);color:var(--tx);padding-bottom:84px}
 .wrap{max-width:980px;margin:0 auto;padding:12px}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{justify-content:space-between}
@@ -21,9 +21,6 @@
 .cd-v{font-size:18px;font-weight:900;color:#22c55e}.cd-l{font-size:10px;color:var(--mu);font-weight:700}
 .lv-pill{background:var(--ac);color:#fff;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:900}
 .bar{height:10px;background:var(--card2);border-radius:999px;overflow:hidden;border:1px solid var(--ln);margin-top:8px}.bar>div{height:100%;background:linear-gradient(90deg,#7c3aed,#22c55e)}
-.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:4px;margin-bottom:12px}
-.tab-btn{background:var(--card);border:1px solid var(--ln);color:var(--tx);padding:10px 14px;border-radius:13px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;width:auto;margin:0}
-.tab-btn.on{background:var(--ac);color:#fff;border-color:transparent}
 .grid2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
 .sub-card{background:var(--card2);border:1px solid var(--ln);border-left:5px solid var(--ac);border-radius:16px;padding:14px}
 .sub-pct{font-size:28px;font-weight:900;margin:6px 0 2px}.mu{color:var(--mu);font-size:12px}
@@ -41,12 +38,16 @@ canvas{width:100%;height:190px;background:var(--card2);border-radius:14px;border
 .page{display:none}.page.on{display:block}
 .toast{position:fixed;top:14px;left:12px;right:12px;max-width:520px;margin:0 auto;background:var(--card);border:2px solid var(--ok);padding:10px 14px;border-radius:14px;font-weight:800;display:none;z-index:99}
 .rest-banner{display:none;background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.5);color:#fbbf24;padding:10px 12px;border-radius:12px;font-weight:800;margin-bottom:12px;text-align:center}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--card);border-top:1px solid var(--ln);box-shadow:0 -8px 24px rgba(0,0,0,.35);padding:6px 8px}
+.bottom-nav-inner{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.nav-btn{margin:0;padding:8px 4px;border-radius:12px;background:transparent;color:var(--mu);font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-btn.on{background:var(--ac);color:#fff}
 </style>
 </head>
 <body>
 <div id="toast" class="toast"></div>
 <div class="wrap">
-  <div id="restBanner" class="rest-banner">☕ Rest Mode ON — Relax & recharge!</div>
+  <div id="restBanner" class="rest-banner">☕ Rest Mode ON</div>
 
   <div class="card">
     <div class="row between" style="margin-bottom:10px">
@@ -67,12 +68,12 @@ canvas{width:100%;height:190px;background:var(--card2);border-radius:14px;border
     </div>
 
     <div class="cd-box" style="margin-bottom:10px">
-      <div><div class="mu" style="font-weight:800;letter-spacing:.5px">TARGET EXAM</div><div style="font-weight:900">2027-08-02</div></div>
+      <div><div class="mu" style="font-weight:800;letter-spacing:.5px" id="lblTarget">TARGET EXAM</div><div style="font-weight:900">2027-08-02</div></div>
       <div class="cd-nums">
-        <div class="cd-cell"><div class="cd-v" id="cdD">0</div><div class="cd-l">D</div></div>
-        <div class="cd-cell"><div class="cd-v" id="cdH">0</div><div class="cd-l">H</div></div>
-        <div class="cd-cell"><div class="cd-v" id="cdM">0</div><div class="cd-l">M</div></div>
-        <div class="cd-cell"><div class="cd-v" id="cdS">0</div><div class="cd-l">S</div></div>
+        <div class="cd-cell"><div class="cd-v" id="cdD">0</div><div class="cd-l" id="cdDL">D</div></div>
+        <div class="cd-cell"><div class="cd-v" id="cdH">0</div><div class="cd-l" id="cdHL">H</div></div>
+        <div class="cd-cell"><div class="cd-v" id="cdM">0</div><div class="cd-l" id="cdML">M</div></div>
+        <div class="cd-cell"><div class="cd-v" id="cdS">0</div><div class="cd-l" id="cdSL">S</div></div>
       </div>
     </div>
 
@@ -83,31 +84,22 @@ canvas{width:100%;height:190px;background:var(--card2);border-radius:14px;border
     </div>
   </div>
 
-  <div class="tabs">
-    <button class="tab-btn on" onclick="go('dash',this)">🏠 Dashboard / Tasks</button>
-    <button class="tab-btn" onclick="go('timer',this)">⏱️ Big Timer</button>
-    <button class="tab-btn" onclick="go('papers',this)">📄 Past Papers</button>
-    <button class="tab-btn" onclick="go('mods',this)">📝 Modules</button>
-    <button class="tab-btn" onclick="go('gifts',this)">🎁 Gifts</button>
-    <button class="tab-btn" onclick="go('set',this)">⚙️ Settings</button>
-  </div>
-
   <section id="p-dash" class="page on">
     <div class="grid2" id="subCards" style="margin-bottom:12px"></div>
 
     <div class="card">
       <div class="row between"><strong id="lblAddTask">Add Today / Tomorrow Task (+15 XP)</strong><span class="mu" id="statSummary">0h • 0/42 Prac</span></div>
       <div class="grid2">
-        <div><label>Date</label><input id="tDate" type="date"></div>
-        <div><label>Subject</label><select id="tSub"></select></div>
-        <div><label>Task</label><input id="tTitle" placeholder="What do you need to finish?"></div>
+        <div><label id="lblTDate">Date</label><input id="tDate" type="date"></div>
+        <div><label id="lblTSub">Subject</label><select id="tSub"></select></div>
+        <div><label id="lblTTask">Task</label><input id="tTitle" placeholder="What do you need to finish?"></div>
       </div>
-      <button onclick="addTask()">Add Task</button>
+      <button id="btnAddTask" onclick="addTask()">Add Task</button>
       <div id="tList"></div>
     </div>
 
     <div class="card">
-      <div class="mu" style="margin-bottom:6px">Daily Study Hours Chart</div>
+      <div class="mu" style="margin-bottom:6px" id="lblStudyChart">Daily Study Hours Chart</div>
       <canvas id="cStudy" width="800" height="190"></canvas>
       <div id="lList"></div>
     </div>
@@ -115,41 +107,41 @@ canvas{width:100%;height:190px;background:var(--card2);border-radius:14px;border
 
   <section id="p-timer" class="page">
     <div class="card">
-      <div class="row between"><strong>Big Study Timer</strong><span class="lv-pill" id="t15Status">15h+ Bonus Ready</span></div>
+      <div class="row between"><strong id="lblTimerTitle">Big Study Timer</strong><span class="lv-pill" id="t15Status">15h+ Bonus Ready</span></div>
       <div class="timer-big" id="tDisplay">00:00:00</div>
       <div class="row">
-        <button class="ok" style="flex:1" onclick="startTimer()">Start</button>
-        <button class="wa" style="flex:1" onclick="pauseTimer()">Pause</button>
-        <button class="sec" style="flex:1" onclick="resetTimer()">Reset</button>
+        <button class="ok" style="flex:1" id="btnStart" onclick="startTimer()">Start</button>
+        <button class="wa" style="flex:1" id="btnPause" onclick="pauseTimer()">Pause</button>
+        <button class="sec" style="flex:1" id="btnReset" onclick="resetTimer()">Reset</button>
       </div>
       <div class="grid2" style="margin-top:10px">
-        <div><label>Subject</label><select id="tmSub"></select></div>
-        <div><label>Note</label><input id="tmNote" placeholder="Past paper / revision"></div>
+        <div><label id="lblTmSub">Subject</label><select id="tmSub"></select></div>
+        <div><label id="lblTmNote">Note</label><input id="tmNote" placeholder="Past paper / revision"></div>
       </div>
-      <button onclick="saveTimerLog()">Save Timer to Daily Log (+XP)</button>
+      <button id="btnSaveTimer" onclick="saveTimerLog()">Save Timer to Daily Log (+XP)</button>
     </div>
 
     <div class="card">
-      <strong>Manual Study Log</strong>
+      <strong id="lblManualLog">Manual Study Log</strong>
       <div class="grid2">
-        <div><label>Date</label><input id="lDate" type="date"></div>
-        <div><label>Hours</label><input id="lHrs" type="number" step="0.5" min="0" max="24" placeholder="15"></div>
-        <div><label>Subject</label><select id="lSub"></select></div>
+        <div><label id="lblLDate">Date</label><input id="lDate" type="date"></div>
+        <div><label id="lblLHrs">Hours</label><input id="lHrs" type="number" step="0.5" min="0" max="24" placeholder="15"></div>
+        <div><label id="lblLSub">Subject</label><select id="lSub"></select></div>
       </div>
-      <label>Work Done</label><input id="lNote" placeholder="Notes">
-      <button onclick="addLog()">Save Log</button>
+      <label id="lblLNote">Work Done</label><input id="lNote" placeholder="Notes">
+      <button id="btnSaveLog" onclick="addLog()">Save Log</button>
     </div>
   </section>
 
   <section id="p-papers" class="page">
     <div class="card">
-      <strong>Past Papers (2000 - 2026)</strong>
+      <strong id="lblPastTitle">Past Papers (2000 - 2026)</strong>
       <div class="pills" id="subPills" style="margin-top:8px"></div>
       <canvas id="cPast" width="800" height="190"></canvas>
       <div class="pgrid" id="pastGrid"></div>
     </div>
     <div class="card">
-      <strong>Physics Practicals (42)</strong>
+      <strong id="lblPracTitle">Physics Practicals (42)</strong>
       <div class="bar"><div id="pBar" style="width:0%"></div></div>
       <div class="pgrid" id="pracGrid"></div>
     </div>
@@ -157,35 +149,46 @@ canvas{width:100%;height:190px;background:var(--card2);border-radius:14px;border
 
   <section id="p-mods" class="page">
     <div class="card">
-      <strong>Module Papers</strong>
+      <strong id="lblModTitle">Module Papers</strong>
       <div class="grid2">
-        <div><label>Subject</label><select id="mSub"></select></div>
-        <div><label>Paper No.</label><input id="mNo" placeholder="MOD-01"></div>
-        <div><label>Marks (0-100)</label><input id="mMark" type="number" min="0" max="100" placeholder="75"></div>
+        <div><label id="lblMSub">Subject</label><select id="mSub"></select></div>
+        <div><label id="lblMNo">Paper No.</label><input id="mNo" placeholder="MOD-01"></div>
+        <div><label id="lblMMark">Marks (0-100)</label><input id="mMark" type="number" min="0" max="100" placeholder="75"></div>
       </div>
-      <button onclick="addMod()">Add Module</button>
+      <button id="btnAddMod" onclick="addMod()">Add Module</button>
       <canvas id="cMod" width="800" height="190" style="margin-top:10px"></canvas>
       <div id="mList"></div>
     </div>
   </section>
 
   <section id="p-gifts" class="page">
-    <div class="card"><strong>Mystery Gifts & Milestones</strong><div class="ggrid" id="gGrid" style="margin-top:10px"></div></div>
+    <div class="card"><strong id="lblGiftTitle">Mystery Gifts & Milestones</strong><div class="ggrid" id="gGrid" style="margin-top:10px"></div></div>
   </section>
 
   <section id="p-set" class="page">
     <div class="card">
-      <strong>Settings</strong>
-      <label>Custom Date</label><input id="sDate" type="date" onchange="S.customDate=this.value;save()">
+      <strong id="lblSetTitle">Settings</strong>
+      <label id="lblSDate">Custom Date</label><input id="sDate" type="date" onchange="S.customDate=this.value;save()">
       <div class="row" style="margin-top:12px">
-        <button class="sec" onclick="expData()">Export JSON</button>
-        <button class="sec" onclick="document.getElementById('impFile').click()">Import JSON</button>
+        <button class="sec" id="btnExp" onclick="expData()">Export JSON</button>
+        <button class="sec" id="btnImp" onclick="document.getElementById('impFile').click()">Import JSON</button>
         <input id="impFile" type="file" accept=".json" style="display:none" onchange="impData(event)">
       </div>
-      <button class="bad" style="margin-top:16px" onclick="resetData()">Reset All Data</button>
+      <button class="bad" style="margin-top:16px" id="btnResetAll" onclick="resetData()">Reset All Data</button>
     </div>
   </section>
 </div>
+
+<nav class="bottom-nav" aria-label="Primary Navigation">
+  <div class="bottom-nav-inner">
+    <button class="nav-btn on" data-page="dash" onclick="go('dash',this)"><span>🏠</span><span id="navDash">Dashboard</span></button>
+    <button class="nav-btn" data-page="timer" onclick="go('timer',this)"><span>⏱️</span><span id="navTimer">Timer</span></button>
+    <button class="nav-btn" data-page="papers" onclick="go('papers',this)"><span>📄</span><span id="navPapers">Papers</span></button>
+    <button class="nav-btn" data-page="mods" onclick="go('mods',this)"><span>📝</span><span id="navMods">Modules</span></button>
+    <button class="nav-btn" data-page="gifts" onclick="go('gifts',this)"><span>🎁</span><span id="navGifts">Gifts</span></button>
+    <button class="nav-btn" data-page="set" onclick="go('set',this)"><span>⚙️</span><span id="navSet">Settings</span></button>
+  </div>
+</nav>
 
 <script>
 const SUBS=[
@@ -194,18 +197,73 @@ const SUBS=[
 ];
 const YEARS=Array.from({length:27},(_,i)=>2000+i);
 const TIERS=[{p:35,n:"Bronze Spark",w:"⭐"},{p:40,n:"Iron Focus",w:"⭐⭐"},{p:50,n:"Silver Mind",w:"⭐⭐⭐"},{p:60,n:"Gold Surge",w:"⭐⭐⭐⭐"},{p:70,n:"Emerald Core",w:"⭐⭐⭐⭐⭐"},{p:75,n:"Sapphire Edge",w:"💎"},{p:80,n:"Ruby Blaze",w:"💎💎"},{p:85,n:"Royal Crown",w:"👑"},{p:90,n:"Mythic Nova",w:"🔥👑"},{p:95,n:"A/L Legend",w:"⚡👑🌟"}];
-const KEY="sm_al2027_v3";
-let curSub=SUBS[0].n, tSec=0, tInt=null, restOn=false;
+const LANG={
+  en:{
+    target:"TARGET EXAM",d:"D",h:"H",m:"M",s:"S",
+    restBanner:"☕ Rest Mode ON — Relax & recharge!",restBtn:"☕ Rest",
+    ranks:["Novice","Scholar","Master","Grandmaster"],
+    navDash:"Dashboard",navTimer:"Timer",navPapers:"Papers",navMods:"Modules",navGifts:"Gifts",navSet:"Settings",
+    addTask:"Add Today / Tomorrow Task (+15 XP)",tDate:"Date",tSub:"Subject",tTask:"Task",tPh:"What do you need to finish?",btnAddTask:"Add Task",
+    studyChart:"Daily Study Hours Chart",timerTitle:"Big Study Timer",t15:"15h+ Bonus Ready",
+    start:"Start",pause:"Pause",reset:"Reset",tmSub:"Subject",tmNote:"Note",tmPh:"Past paper / revision",saveTimer:"Save Timer to Daily Log (+XP)",
+    manualLog:"Manual Study Log",lDate:"Date",lHrs:"Hours",lSub:"Subject",lNote:"Work Done",saveLog:"Save Log",
+    pastTitle:"Past Papers (2000 - 2026)",pracTitle:"Physics Practicals (42)",modTitle:"Module Papers",mSub:"Subject",mNo:"Paper No.",mMark:"Marks (0-100)",btnAddMod:"Add Module",
+    giftTitle:"Mystery Gifts & Milestones",setTitle:"Settings",sDate:"Custom Date",exp:"Export JSON",imp:"Import JSON",resetAll:"Reset All Data",
+    unlocked:"UNLOCKED",locked:"LOCKED",saved:"Saved!",timerSaved:"Timer saved to Log!",imported:"Imported!",timerZero:"Timer is 0",
+    giftToast:"Gift",level15Toast:"15h+ Level Up!",pastSub:"Past Papers",avgLbl:"Avg",confirmReset:"Reset all data?",invalidJson:"Invalid JSON",
+    statFmt:(h,p,g)=>`${h}h • ${p}/42 Prac • ${g} Gifts`,xpFmt:(r,x)=>`${r} / 120 XP (${x} total)`
+  },
+  si:{
+    target:"ඉලක්ක විභාගය",d:"දින",h:"පැය",m:"මිනි",s:"තත්",
+    restBanner:"☕ විවේක මාදිලිය ක්‍රියාත්මකයි — ටිකක් විවේක ගන්න!",restBtn:"☕ විවේක",
+    ranks:["ආරම්භක","ශිෂ්‍ය","ප්‍රවීණ","ශ්‍රේෂ්ඨ"],
+    navDash:"මුල",navTimer:"ටයිමර්",navPapers:"පේපර්",navMods:"මොඩියුල්",navGifts:"තෑගි",navSet:"සැකසුම්",
+    addTask:"අද / හෙට වැඩ එක් කරන්න (+15 XP)",tDate:"දිනය",tSub:"විෂය",tTask:"කාර්යය",tPh:"අවසන් කරන්න ඕනේ මොකක්ද?",btnAddTask:"වැඩ එක් කරන්න",
+    studyChart:"දෛනික අධ්‍යයන පැය ප්‍රස්ථාරය",timerTitle:"ලොකු අධ්‍යයන ටයිමරය",t15:"පැය 15+ බෝනස් සූදානම්",
+    start:"ආරම්භ",pause:"නවත්වන්න",reset:"යළි සකසන්න",tmSub:"විෂය",tmNote:"සටහන",tmPh:"පසුගිය ප්‍රශ්න පත්‍ර / පුනරීක්ෂණ",saveTimer:"ටයිමරය දෛනික සටහනට සුරකින්න (+XP)",
+    manualLog:"අතින් අධ්‍යයන සටහන",lDate:"දිනය",lHrs:"පැය ගණන",lSub:"විෂය",lNote:"කළ වැඩ",saveLog:"සටහන සුරකින්න",
+    pastTitle:"පසුගිය ප්‍රශ්න පත්‍ර (2000 - 2026)",pracTitle:"භෞතික විද්‍යා ප්‍රායෝගික (42)",modTitle:"මොඩියුල් ප්‍රශ්න පත්‍ර",mSub:"විෂය",mNo:"පත්‍ර අංකය",mMark:"ලකුණු (0-100)",btnAddMod:"මොඩියුල් එක් කරන්න",
+    giftTitle:"අභිරහස් තෑගි සහ සන්ධිස්ථාන",setTitle:"සැකසුම්",sDate:"වෙනස් දිනය",exp:"JSON බාගන්න",imp:"JSON ආයාත කරන්න",resetAll:"සියලු දත්ත මකන්න",
+    unlocked:"ලැබුණා",locked:"අගුළු දමා ඇත",saved:"සුරැකුණා!",timerSaved:"ටයිමරය සටහනට එක් වුණා!",imported:"ආයාත වුණා!",timerZero:"ටයිමරය 0යි",
+    giftToast:"තෑග්ග",level15Toast:"පැය 15+ ලෙවෙල් ඉහළ ගියා!",pastSub:"ප්‍රශ්න පත්‍ර",avgLbl:"සාමාන්‍ය",confirmReset:"සියලු දත්ත මකන්නද?",invalidJson:"වලංගු නොවන JSON",
+    statFmt:(h,p,g)=>`පැය ${h} • ${p}/42 ප්‍රායෝගික • තෑගි ${g}`,xpFmt:(r,x)=>`${r} / 120 XP (මුළු ${x})`
+  },
+  ta:{
+    target:"இலக்குத் தேர்வு",d:"நா",h:"ம",m:"நி",s:"வி",
+    restBanner:"☕ ஓய்வு முறை இயக்கத்தில் உள்ளது — ஓய்வெடுங்கள்!",restBtn:"☕ ஓய்வு",
+    ranks:["தொடக்கநிலை","மாணவர்","நிபுணர்","பெருநிபுணர்"],
+    navDash:"முகப்பு",navTimer:"நேரம்",navPapers:"வினாத்தாள்",navMods:"தொகுதி",navGifts:"பரிசு",navSet:"அமைப்பு",
+    addTask:"இன்று / நாளை பணி சேர்க்க (+15 XP)",tDate:"திகதி",tSub:"பாடம்",tTask:"பணி",tPh:"எதை முடிக்க வேண்டும்?",btnAddTask:"பணி சேர்க்க",
+    studyChart:"தினசரி படிப்பு நேர விளக்கப்படம்",timerTitle:"பெரிய படிப்பு டைமர்",t15:"15ம+ போனஸ் தயார்",
+    start:"தொடங்கு",pause:"நிறுத்து",reset:"மீட்டமை",tmSub:"பாடம்",tmNote:"குறிப்பு",tmPh:"பழைய வினாத்தாள் / மீள்பார்வை",saveTimer:"டைமரை பதிவில் சேமி (+XP)",
+    manualLog:"கைமுறை படிப்பு பதிவு",lDate:"திகதி",lHrs:"மணிநேரம்",lSub:"பாடம்",lNote:"செய்த வேலை",saveLog:"பதிவை சேமி",
+    pastTitle:"கடந்த கால வினாத்தாள்கள் (2000 - 2026)",pracTitle:"பௌதீகவியல் செய்முறைகள் (42)",modTitle:"தொகுதி வினாத்தாள்கள்",mSub:"பாடம்",mNo:"தாள் எண்",mMark:"புள்ளிகள் (0-100)",btnAddMod:"தொகுதி சேர்க்க",
+    giftTitle:"மர்மப் பரிசுகள் & மைல்கற்கள்",setTitle:"அமைப்புகள்",sDate:"தனிப்பயன் திகதி",exp:"JSON ஏற்றுமதி",imp:"JSON இறக்குமதி",resetAll:"அனைத்து தரவையும் அழி",
+    unlocked:"திறக்கப்பட்டது",locked:"பூட்டப்பட்டது",saved:"சேமிக்கப்பட்டது!",timerSaved:"டைமர் பதிவில் சேமிக்கப்பட்டது!",imported:"இறக்குமதி செய்யப்பட்டது!",timerZero:"டைமர் 0",
+    giftToast:"பரிசு",level15Toast:"15ம+ நிலை உயர்வு!",pastSub:"வினாத்தாள்கள்",avgLbl:"சராசரி",confirmReset:"அனைத்து தரவையும் அழிக்கவா?",invalidJson:"தவறான JSON",
+    statFmt:(h,p,g)=>`${h}ம • ${p}/42 செய்முறை • ${g} பரிசு`,xpFmt:(r,x)=>`${r} / 120 XP (மொத்தம் ${x})`
+  }
+};
+const KEY="sm_al2027_v4";
+let curSub=SUBS[0].n, curPage="dash", tSec=0, tInt=null, restOn=false;
 
 function defState(){
   const past={};SUBS.forEach(s=>{past[s.n]={};YEARS.forEach(y=>past[s.n][y]={done:false,marks:""});});
   return{lang:"si",theme:"dark",customDate:"",past,prac:Array.from({length:42},(_,i)=>({id:i+1,done:false})),mods:[],logs:[],tasks:[],d15:[],ms:[]};
 }
 let S=(()=>{try{return{...defState(),...JSON.parse(localStorage.getItem(KEY)||"{}")};}catch{return defState();}})();
+const L=()=>LANG[S.lang]||LANG.en;
 const toast=m=>{const e=document.getElementById("toast");e.textContent=m;e.style.display="block";clearTimeout(window._t);window._t=setTimeout(()=>e.style.display="none",2400);};
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));render();};
-function go(id,b){document.querySelectorAll(".page").forEach(x=>x.classList.remove("on"));document.getElementById("p-"+id).classList.add("on");document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("on"));if(b)b.classList.add("on");charts();}
-function setLang(l){S.lang=l;save();}
+function go(id,b){
+  curPage=id;
+  document.querySelectorAll(".page").forEach(x=>x.classList.remove("on"));
+  document.getElementById("p-"+id).classList.add("on");
+  document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("on",x.dataset.page===id));
+  if(b)b.classList.add("on");
+  charts();
+}
+function setLang(l){S.lang=l;document.documentElement.lang=l;save();}
 function toggleTheme(){S.theme=S.theme==="dark"?"light":"dark";save();}
 function toggleRest(){restOn=!restOn;document.getElementById("restBanner").style.display=restOn?"block":"none";if(restOn)pauseTimer();}
 
@@ -215,9 +273,9 @@ function pauseTimer(){clearInterval(tInt);tInt=null;}
 function resetTimer(){pauseTimer();tSec=0;tDisplay.textContent="00:00:00";}
 function saveTimerLog(){
   const hrs=Number((tSec/3600).toFixed(2));
-  if(hrs<=0){toast("Timer is 0");return;}
-  S.logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),hrs,sub:tmSub.value,note:tmNote.value.trim()||"Timer Session"});
-  tmNote.value="";resetTimer();save();toast("Timer saved to Log!");
+  if(hrs<=0){toast(L().timerZero);return;}
+  S.logs.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),hrs,sub:tmSub.value,note:tmNote.value.trim()||L().timerTitle});
+  tmNote.value="";resetTimer();save();toast(L().timerSaved);
 }
 
 function calc(){
@@ -227,63 +285,77 @@ function calc(){
     YEARS.forEach(y=>{const it=S.past[s.n][y];if(it.done)xp+=25;if(it.marks!==""){const n=Number(it.marks);xp+=Math.round(n*.5);ms.push(n);}});
     S.mods.filter(m=>m.sub===s.n).forEach(m=>{xp+=20+Math.round(Number(m.marks||0)*.5);ms.push(Number(m.marks||0));});
     const mx=ms.length?Math.max(...ms):0;
-    TIERS.forEach(t=>{if(mx>=t.p){const k=s.n+"-"+t.p;gifts.push({k,t:s.n+" "+t.p+"% "+t.n});if(!S.ms.includes(k)){S.ms.push(k);bonus++;toast("🎁 Gift: "+s.n+" "+t.p+"%");}}});
+    TIERS.forEach(t=>{if(mx>=t.p){const k=s.n+"-"+t.p;gifts.push({k,t:s.n+" "+t.p+"% "+t.n});if(!S.ms.includes(k)){S.ms.push(k);bonus++;toast("🎁 "+L().giftToast+": "+s.n+" "+t.p+"%");}}});
   });
   S.prac.forEach(p=>{if(p.done)xp+=20;});S.tasks.forEach(t=>{if(t.done)xp+=15;});
-  S.logs.forEach(l=>{const h=Number(l.hrs||0);xp+=Math.round(h*12);if(h>=15&&l.date){gifts.push({k:"15-"+l.date,t:"15h+ "+l.date});if(!S.d15.includes(l.date)){S.d15.push(l.date);bonus++;toast("⚡ 15h+ Level Up!");}}});
+  S.logs.forEach(l=>{const h=Number(l.hrs||0);xp+=Math.round(h*12);if(h>=15&&l.date){gifts.push({k:"15-"+l.date,t:"15h+ "+l.date});if(!S.d15.includes(l.date)){S.d15.push(l.date);bonus++;toast("⚡ "+L().level15Toast);}}});
   return{xp,lv:Math.min(300,Math.floor(xp/120)+1+bonus),rem:xp%120,gifts};
 }
-function addMod(){const sub=mSub.value,no=mNo.value.trim()||("MOD-"+(S.mods.length+1)),marks=Math.max(0,Math.min(100,Number(mMark.value||0)));S.mods.push({id:Date.now(),sub,no,marks});mNo.value=mMark.value="";save();toast("Saved!");}
-function addLog(){const date=lDate.value||new Date().toISOString().slice(0,10),hrs=Number(lHrs.value||0),sub=lSub.value,note=lNote.value.trim();S.logs.unshift({id:Date.now(),date,hrs,sub,note});lHrs.value=lNote.value="";save();toast("Saved!");}
-function addTask(){const date=tDate.value||new Date().toISOString().slice(0,10),sub=tSub.value,title=tTitle.value.trim();if(!title)return;S.tasks.unshift({id:Date.now(),date,sub,title,done:false});tTitle.value="";save();toast("Saved!");}
+function addMod(){const sub=mSub.value,no=mNo.value.trim()||("MOD-"+(S.mods.length+1)),marks=Math.max(0,Math.min(100,Number(mMark.value||0)));S.mods.push({id:Date.now(),sub,no,marks});mNo.value=mMark.value="";save();toast(L().saved);}
+function addLog(){const date=lDate.value||new Date().toISOString().slice(0,10),hrs=Number(lHrs.value||0),sub=lSub.value,note=lNote.value.trim();S.logs.unshift({id:Date.now(),date,hrs,sub,note});lHrs.value=lNote.value="";save();toast(L().saved);}
+function addTask(){const date=tDate.value||new Date().toISOString().slice(0,10),sub=tSub.value,title=tTitle.value.trim();if(!title)return;S.tasks.unshift({id:Date.now(),date,sub,title,done:false});tTitle.value="";save();toast(L().saved);}
 function expData(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));a.download="student-with-sm.json";a.click();}
-function impData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S={...defState(),...JSON.parse(r.result)};save();toast("Imported!");}catch{alert("Invalid JSON");}};r.readAsText(f);}
-function resetData(){if(!confirm("Reset all data?"))return;localStorage.removeItem(KEY);S=defState();save();}
+function impData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{S={...defState(),...JSON.parse(r.result)};save();toast(L().imported);}catch{alert(L().invalidJson);}};r.readAsText(f);}
+function resetData(){if(!confirm(L().confirmReset))return;localStorage.removeItem(KEY);S=defState();save();}
 
-function line(id,vals,col){const c=document.getElementById(id);if(!c)return;const ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle="rgba(148,163,200,.22)";for(let i=0;i<=4;i++){const y=16+i*(h-36)/4;ctx.beginPath();ctx.moveTo(32,y);ctx.lineTo(w-12,y);ctx.stroke();}if(!vals.length){ctx.fillStyle="#94a3c8";ctx.font="14px sans-serif";ctx.fillText("No data",40,h/2);return;}const mx=Math.max(100,...vals);ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();vals.forEach((v,i)=>{const x=32+i*(w-48)/Math.max(1,vals.length-1),y=h-20-(v/mx)*(h-38);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();}
+function line(id,vals,col){const c=document.getElementById(id);if(!c)return;const ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle="rgba(148,163,200,.22)";for(let i=0;i<=4;i++){const y=16+i*(h-36)/4;ctx.beginPath();ctx.moveTo(32,y);ctx.lineTo(w-12,y);ctx.stroke();}if(!vals.length){ctx.fillStyle="#94a3c8";ctx.font="14px sans-serif";ctx.fillText("--",40,h/2);return;}const mx=Math.max(100,...vals);ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();vals.forEach((v,i)=>{const x=32+i*(w-48)/Math.max(1,vals.length-1),y=h-20-(v/mx)*(h-38);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();}
 function charts(){line("cPast",YEARS.filter(y=>S.past[curSub][y].marks!=="").map(y=>Number(S.past[curSub][y].marks)),"#8b5cf6");line("cMod",S.mods.filter(m=>m.sub===curSub).map(m=>Number(m.marks)),"#10b981");line("cStudy",[...S.logs].reverse().slice(-14).map(l=>Number(l.hrs)),"#f59e0b");}
 
 function tickClock(){
   const now=new Date();
   liveClock.textContent=(S.customDate||now.toISOString().slice(0,10))+" | "+now.toLocaleTimeString();
   const tgt=new Date("2027-08-02T00:00:00"),diff=Math.max(0,tgt-now);
-  cdD.textContent=Math.floor(diff/864e5);
-  cdH.textContent=Math.floor(diff%864e5/36e5);
-  cdM.textContent=Math.floor(diff%36e5/6e4);
-  cdS.textContent=Math.floor(diff%6e4/1e3);
+  cdD.textContent=Math.floor(diff/864e5);cdH.textContent=Math.floor(diff%864e5/36e5);cdM.textContent=Math.floor(diff%36e5/6e4);cdS.textContent=Math.floor(diff%6e4/1e3);
+}
+
+function applyLang(){
+  const t=L();
+  document.documentElement.lang=S.lang;
+  lEn.classList.toggle("on",S.lang==="en");lSi.classList.toggle("on",S.lang==="si");lTa.classList.toggle("on",S.lang==="ta");
+  restBanner.textContent=t.restBanner;restBtn.textContent=t.restBtn;
+  lblTarget.textContent=t.target;cdDL.textContent=t.d;cdHL.textContent=t.h;cdML.textContent=t.m;cdSL.textContent=t.s;
+  navDash.textContent=t.navDash;navTimer.textContent=t.navTimer;navPapers.textContent=t.navPapers;navMods.textContent=t.navMods;navGifts.textContent=t.navGifts;navSet.textContent=t.navSet;
+  lblAddTask.textContent=t.addTask;lblTDate.textContent=t.tDate;lblTSub.textContent=t.tSub;lblTTask.textContent=t.tTask;tTitle.placeholder=t.tPh;btnAddTask.textContent=t.btnAddTask;
+  lblStudyChart.textContent=t.studyChart;lblTimerTitle.textContent=t.timerTitle;t15Status.textContent=t.t15;
+  btnStart.textContent=t.start;btnPause.textContent=t.pause;btnReset.textContent=t.reset;
+  lblTmSub.textContent=t.tmSub;lblTmNote.textContent=t.tmNote;tmNote.placeholder=t.tmPh;btnSaveTimer.textContent=t.saveTimer;
+  lblManualLog.textContent=t.manualLog;lblLDate.textContent=t.lDate;lblLHrs.textContent=t.lHrs;lblLSub.textContent=t.lSub;lblLNote.textContent=t.lNote;btnSaveLog.textContent=t.saveLog;
+  lblPastTitle.textContent=t.pastTitle;lblPracTitle.textContent=t.pracTitle;lblModTitle.textContent=t.modTitle;lblMSub.textContent=t.mSub;lblMNo.textContent=t.mNo;lblMMark.textContent=t.mMark;btnAddMod.textContent=t.btnAddMod;
+  lblGiftTitle.textContent=t.giftTitle;lblSetTitle.textContent=t.setTitle;lblSDate.textContent=t.sDate;btnExp.textContent=t.exp;btnImp.textContent=t.imp;btnResetAll.textContent=t.resetAll;
 }
 
 function render(){
   document.documentElement.setAttribute("data-theme",S.theme);
   sDate.value=S.customDate||"";
-  lEn.classList.toggle("on",S.lang==="en");lSi.classList.toggle("on",S.lang==="si");lTa.classList.toggle("on",S.lang==="ta");
+  applyLang();
 
-  const{xp,lv,rem,gifts}=calc();
+  const t=L(),{xp,lv,rem,gifts}=calc();
   lvBadge.textContent=`LVL ${lv}/300`;
-  rankLbl.textContent=lv<20?"Novice":lv<80?"Scholar":lv<180?"Master":"Grandmaster";
-  xpLbl.textContent=`${rem} / 120 XP (${xp} total)`;
+  rankLbl.textContent=lv<20?t.ranks[0]:lv<80?t.ranks[1]:lv<180?t.ranks[2]:t.ranks[3];
+  xpLbl.textContent=t.xpFmt(rem,xp);
   xpBar.style.width=Math.round(rem/120*100)+"%";
 
   const hrs=S.logs.reduce((a,b)=>a+Number(b.hrs||0),0);
   const pd=S.prac.filter(p=>p.done).length;
-  statSummary.textContent=`${hrs.toFixed(1)}h • ${pd}/42 Prac • ${gifts.length} Gifts`;
+  statSummary.textContent=t.statFmt(hrs.toFixed(1),pd,gifts.length);
 
   subCards.innerHTML=SUBS.map(s=>{
     const done=YEARS.filter(y=>S.past[s.n][y].done).length;
     const ms=YEARS.map(y=>S.past[s.n][y].marks).filter(v=>v!=="").map(Number);
     const avg=ms.length?(ms.reduce((a,b)=>a+b,0)/ms.length).toFixed(0)+"%":"--%";
-    return`<div class="sub-card" style="border-left-color:${s.c}"><div style="color:${s.c};font-weight:900">${s.n}</div><div class="sub-pct">${avg}</div><div class="mu">${done}/27 Past Papers</div></div>`;
+    return`<div class="sub-card" style="border-left-color:${s.c}"><div style="color:${s.c};font-weight:900">${s.n}</div><div class="sub-pct">${avg}</div><div class="mu">${done}/27 ${t.pastSub}</div></div>`;
   }).join("");
 
   [mSub,lSub,tmSub,tSub].forEach(sel=>{const v=sel.value||SUBS[0].n;sel.innerHTML=SUBS.map(s=>`<option>${s.n}</option>`).join("");sel.value=v;});
   subPills.innerHTML=SUBS.map(s=>`<div class="pill ${s.n===curSub?"on":""}" onclick="curSub='${s.n}';render()">${s.n}</div>`).join("");
-  pastGrid.innerHTML=YEARS.map(y=>{const it=S.past[curSub][y];return`<div class="pbox"><div class="row between"><strong>${y}</strong><input type="checkbox" class="chk" ${it.done?"checked":""} onchange="S.past['${curSub}'][${y}].done=this.checked;save()"></div><input type="number" min="0" max="100" placeholder="Marks" value="${it.marks}" style="margin-top:6px;padding:5px;font-size:12px" onchange="S.past['${curSub}'][${y}].marks=this.value;save()"></div>`;}).join("");
+  pastGrid.innerHTML=YEARS.map(y=>{const it=S.past[curSub][y];return`<div class="pbox"><div class="row between"><strong>${y}</strong><input type="checkbox" class="chk" ${it.done?"checked":""} onchange="S.past['${curSub}'][${y}].done=this.checked;save()"></div><input type="number" min="0" max="100" placeholder="${t.avgLbl}" value="${it.marks}" style="margin-top:6px;padding:5px;font-size:12px" onchange="S.past['${curSub}'][${y}].marks=this.value;save()"></div>`;}).join("");
   pracGrid.innerHTML=S.prac.map((p,i)=>`<div class="pbox row between"><span>P-${p.id}</span><input type="checkbox" class="chk" ${p.done?"checked":""} onchange="S.prac[${i}].done=this.checked;save()"></div>`).join("");
   pBar.style.width=Math.round(pd/42*100)+"%";
   mList.innerHTML=S.mods.map(m=>`<div class="item"><div><strong>${m.sub}</strong> - ${m.no}</div><div class="row"><span class="lv-pill">${m.marks}%</span><button class="sm bad" onclick="S.mods=S.mods.filter(x=>x.id!==${m.id});save()">X</button></div></div>`).join("");
   lList.innerHTML=S.logs.map(l=>`<div class="item"><div><strong>${l.date}</strong> • ${l.sub} • <strong>${l.hrs}h</strong><div class="mu">${l.note||""}</div></div><button class="sm bad" onclick="S.logs=S.logs.filter(x=>x.id!==${l.id});save()">X</button></div>`).join("");
   tList.innerHTML=S.tasks.map(k=>`<div class="item"><div class="row"><input type="checkbox" class="chk" ${k.done?"checked":""} onchange="k.done=this.checked;save()"><div><strong>${k.date}</strong> • ${k.sub} - ${k.title}</div></div><button class="sm bad" onclick="S.tasks=S.tasks.filter(x=>x.id!==${k.id});save()">X</button></div>`).join("");
-  gGrid.innerHTML=TIERS.map(r=>{const on=gifts.some(g=>g.t.includes(r.p+"%"));return`<div class="gift ${on?"on":""}"><strong>${r.w} ${r.n}</strong><div class="mu">${r.p}%</div><span class="lv-pill" style="display:inline-block;margin-top:6px">${on?"UNLOCKED":"LOCKED"}</span></div>`;}).join("")+S.d15.map(d=>`<div class="gift on"><strong>⚡ 15h+ Gift</strong><div class="mu">${d}</div><span class="lv-pill" style="display:inline-block;margin-top:6px">UNLOCKED</span></div>`).join("");
+  gGrid.innerHTML=TIERS.map(r=>{const on=gifts.some(g=>g.t.includes(r.p+"%"));return`<div class="gift ${on?"on":""}"><strong>${r.w} ${r.n}</strong><div class="mu">${r.p}%</div><span class="lv-pill" style="display:inline-block;margin-top:6px">${on?t.unlocked:t.locked}</span></div>`;}).join("")+S.d15.map(d=>`<div class="gift on"><strong>⚡ 15h+</strong><div class="mu">${d}</div><span class="lv-pill" style="display:inline-block;margin-top:6px">${t.unlocked}</span></div>`).join("");
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("on",b.dataset.page===curPage));
   tickClock();charts();
 }
 const td=new Date().toISOString().slice(0,10);lDate.value=tDate.value=td;render();setInterval(tickClock,1000);
